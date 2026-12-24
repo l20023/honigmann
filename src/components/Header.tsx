@@ -9,12 +9,11 @@ const links = [
   { href: "/#shop", label: "Shop" },
   { href: "/honigwissen", label: "Honigwissen" },
   { href: "/ueber-mich", label: "Über mich" },
-  { href: "#kontakt", label: "Kontakt" },
 ];
 
 export function Header() {
   const [open, setOpen] = useState(false);
-  const { order, setOpen: setCartOpen } = useCart();
+  const { order, setOpen: setCartOpen, setContact } = useCart();
   const close = () => setOpen(false);
 
   return (
@@ -23,7 +22,7 @@ export function Header() {
         <div>
           <button
             type="button"
-            className="-ml-1 flex h-12 w-12 items-center justify-center md:hidden"
+            className="-ml-1 flex h-12 w-12 items-center justify-center lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Menü schließen" : "Menü öffnen"}
@@ -33,8 +32,8 @@ export function Header() {
               <path d={open ? "M6 6l12 12M18 6L6 18" : "M3 7h18M3 12h18M3 17h18"} />
             </svg>
           </button>
-          <nav className="hidden md:block" aria-label="Hauptnavigation">
-            <ul className="flex gap-3.5 lg:gap-6">
+          <nav className="hidden lg:block" aria-label="Hauptnavigation">
+            <ul className="flex gap-4 whitespace-nowrap xl:gap-6">
               {links.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className="py-3 font-bold decoration-2 underline-offset-4 hover:underline">
@@ -42,11 +41,16 @@ export function Header() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <button type="button" onClick={() => setContact("question")} aria-haspopup="dialog" className="font-bold decoration-2 underline-offset-4 hover:underline">
+                  Kontakt
+                </button>
+              </li>
             </ul>
           </nav>
         </div>
         <Link href="/" onClick={close} aria-label="Imkerei Kustermann, Startseite" className="flex items-center gap-2 py-2 sm:gap-2.5">
-          <Image src="/logo-teck.svg" alt="" width={64} height={64} priority className="h-10 w-10 max-[359px]:h-8 max-[359px]:w-8 sm:h-12 sm:w-12" />
+          <Image src="/logo-teck.svg" alt="" width={1288} height={949} priority className="h-9 w-auto max-[359px]:h-7 sm:h-11" />
           <span className="font-logo text-[1.65rem] leading-none sm:text-3xl">Kustermann</span>
         </Link>
         <button
@@ -65,7 +69,7 @@ export function Header() {
         <nav
           id="mobile-menu"
           aria-label="Hauptnavigation"
-          className="absolute inset-x-0 top-full h-[calc(100dvh-4rem)] overflow-y-auto bg-ivory px-5 pt-4 md:hidden"
+          className="absolute inset-x-0 top-full h-[calc(100dvh-4rem)] overflow-y-auto bg-ivory px-5 pt-4 lg:hidden"
         >
           <ul className="divide-y divide-dashed divide-ink">
             {links.map((link) => (
@@ -75,6 +79,19 @@ export function Header() {
                 </Link>
               </li>
             ))}
+            <li>
+              <button
+                type="button"
+                onClick={() => {
+                  close();
+                  setContact("question");
+                }}
+                aria-haspopup="dialog"
+                className="title block w-full py-5 text-left text-5xl"
+              >
+                Kontakt
+              </button>
+            </li>
           </ul>
         </nav>
       )}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { BackBar } from "@/components/BackBar";
 import { BuyBox } from "@/components/BuyBox";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductVisual } from "@/components/ProductVisual";
@@ -37,8 +38,9 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <main>
-      <div className="md:grid md:min-h-[calc(100svh-4rem)] md:grid-cols-2">
-        <div style={{ backgroundColor: product.look.tile }} className="relative h-[52svh] md:h-auto">
+      <BackBar />
+      <div className="md:grid md:min-h-[calc(100svh-7rem)] md:grid-cols-2">
+        <div style={{ backgroundColor: product.look.tile }} className="relative h-[46svh] md:h-auto">
           <ProductVisual product={product} sizes="(min-width: 768px) 50vw, 100vw" />
         </div>
         <div className="flex flex-col justify-center px-4 pb-14 pt-8 sm:px-12 lg:px-20">

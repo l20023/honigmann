@@ -1,8 +1,5 @@
 import Link from "next/link";
-
-const phone = "+49 7021 9825382";
-const phoneHref = "tel:+4970219825382";
-const email = "honigmann@ymail.com";
+import { email, phone, phoneHref } from "@/data/order";
 
 export function Footer() {
   const year = new Date().getFullYear();

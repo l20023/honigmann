@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Caprasimo, Courier_Prime, Instrument_Serif } from "next/font/google";
+import { TrailTracker } from "@/components/BackBar";
 import { CartDrawer } from "@/components/CartDrawer";
+import { ContactSheet } from "@/components/ContactSheet";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Providers } from "@/components/Providers";
@@ -45,10 +47,12 @@ export default function RootLayout({
     <html lang="de" className={`${body.variable} ${display.variable} ${logo.variable}`}>
       <body className="bg-ivory font-sans text-ink antialiased">
         <Providers>
+          <TrailTracker />
           <Header />
           {children}
           <Footer />
           <CartDrawer />
+          <ContactSheet />
         </Providers>
       </body>
     </html>

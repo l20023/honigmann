@@ -3,6 +3,10 @@ import type { Product } from "@/data/products";
 // Nummer, unter der WhatsApp läuft: Ländervorwahl ohne "+" und ohne führende Null, nur Ziffern.
 export const whatsappNumber = "4915901628592";
 
+export const phone = "+49 7021 9825382";
+export const phoneHref = "tel:+4970219825382";
+export const email = "honigmann@ymail.com";
+
 export const maxQuantity = 99;
 
 export type Quantities = Record<string, number>;
@@ -42,13 +46,15 @@ export function formatTotal({ totalCents, hasOpenPrices }: OrderSummary) {
   return totalCents === 0 ? "Preis auf Anfrage" : `${formatCents(totalCents)} + Preis auf Anfrage`;
 }
 
-export function whatsappOrderUrl(order: OrderSummary) {
+/** Fertiger Text für WhatsApp und E-Mail. Ohne Bestellung bleibt Platz für die Frage. */
+function messageText(order: OrderSummary | null) {
+  if (!order) return "Hallo Herr Kustermann,\nich habe eine Frage: ";
   const lines = order.items.map(({ product, quantity }) => {
     const price =
       product.cents === null ? "Preis auf Anfrage" : formatCents(product.cents * quantity);
     return `• ${quantity} × ${product.name} (${product.size}): ${price}`;
   });
-  const message = [
+  return [
     "Hallo Herr Kustermann,",
     "ich möchte gerne bestellen:",
     "",
@@ -58,6 +64,14 @@ export function whatsappOrderUrl(order: OrderSummary) {
     "",
     "Bitte geben Sie mir Bescheid, ob alles verfügbar ist und wie Abholung oder Versand klappt.",
   ].join("\n");
+}
 
-  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+export function whatsappUrl(order: OrderSummary | null) {
+  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(messageText(order))}`;
+}
+
+export function mailUrl(order: OrderSummary | null) {
+  const subject = order ? "Honigbestellung" : "Frage zum Honig";
+  const body = messageText(order).replaceAll("\n", "\r\n");
+  return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }

@@ -6,11 +6,11 @@ import { useCart } from "@/components/Cart";
 import { Comic } from "@/components/Comic";
 import { ProductVisual } from "@/components/ProductVisual";
 import { QuantityStepper } from "@/components/QuantityStepper";
-import { formatCents, formatPrice, formatTotal, whatsappOrderUrl } from "@/data/order";
+import { formatCents, formatPrice, formatTotal } from "@/data/order";
 import { productById, products } from "@/data/products";
 
 export function CartDrawer() {
-  const { order, quantities, addToCart, setQuantity, isOpen, setOpen } = useCart();
+  const { order, quantities, addToCart, setQuantity, isOpen, setOpen, setContact } = useCart();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const close = () => setOpen(false);
@@ -110,20 +110,10 @@ export function CartDrawer() {
                 <span>Summe</span>
                 <span className="text-right">{formatTotal(order)}</span>
               </p>
-              <a href={whatsappOrderUrl(order)} target="_blank" rel="noopener noreferrer" className="pill mt-3 !min-h-14 w-[calc(100%-4px)]">
-                Per WhatsApp bestellen
-              </a>
-              <p className="mt-4 text-sm leading-snug">
-                Unverbindliche Anfrage. Du schickst die fertige Nachricht selbst ab.{" "}
-                <Link href="/datenschutz#whatsapp" onClick={close} className="textlink">
-                  Datenschutz
-                </Link>
-              </p>
-              <p className="mt-1 text-sm">
-                <a href="#kontakt" onClick={close} className="textlink">
-                  Lieber anrufen oder mailen?
-                </a>
-              </p>
+              <button type="button" onClick={() => setContact("order")} aria-haspopup="dialog" className="pill mt-3 !min-h-14 w-[calc(100%-4px)]">
+                Bestellen
+              </button>
+              <p className="mt-4 text-center text-sm">Per WhatsApp, Telefon oder E-Mail</p>
             </div>
           </>
         )}

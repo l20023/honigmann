@@ -39,7 +39,7 @@ export default function Home() {
 
 const steps = [
   { title: "Aussuchen", text: "Leg in den Warenkorb, was dir schmeckt." },
-  { title: "Abschicken", text: "WhatsApp öffnet sich mit der fertigen Nachricht. Du tippst nur noch auf Senden." },
+  { title: "Bestellen", text: "Per WhatsApp oder E-Mail ist die Nachricht schon fertig geschrieben. Oder du rufst direkt an." },
   { title: "Absprechen", text: "Ich melde mich bei dir. Dann klären wir Abholung oder Versand." },
 ];
 

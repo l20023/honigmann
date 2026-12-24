@@ -4,6 +4,8 @@ import { createContext, useCallback, useContext, useMemo, useState } from "react
 import { maxQuantity, summarizeOrder, type OrderSummary, type Quantities } from "@/data/order";
 import { products } from "@/data/products";
 
+type Contact = "order" | "question" | null;
+
 type Cart = {
   quantities: Quantities;
   order: OrderSummary;
@@ -11,6 +13,9 @@ type Cart = {
   setQuantity: (id: string, quantity: number) => void;
   isOpen: boolean;
   setOpen: (open: boolean) => void;
+  /** Auswahl WhatsApp, Anruf oder E-Mail: für die Bestellung, für eine Frage oder geschlossen. */
+  contact: Contact;
+  setContact: (contact: Contact) => void;
 };
 
 const CartContext = createContext<Cart | null>(null);
@@ -19,6 +24,7 @@ const CartContext = createContext<Cart | null>(null);
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [quantities, setQuantities] = useState<Quantities>({});
   const [isOpen, setOpen] = useState(false);
+  const [contact, setContact] = useState<Contact>(null);
 
   const setQuantity = useCallback(
     (id: string, quantity: number) => setQuantities((current) => ({ ...current, [id]: quantity })),
@@ -35,8 +41,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     [],
   );
   const value = useMemo(
-    () => ({ quantities, order: summarizeOrder(products, quantities), addToCart, setQuantity, isOpen, setOpen }),
-    [quantities, addToCart, setQuantity, isOpen],
+    () => ({ quantities, order: summarizeOrder(products, quantities), addToCart, setQuantity, isOpen, setOpen, contact, setContact }),
+    [quantities, addToCart, setQuantity, isOpen, contact],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

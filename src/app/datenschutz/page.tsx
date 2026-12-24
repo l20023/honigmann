@@ -47,7 +47,7 @@ export default function DatenschutzPage() {
         <p className="mt-4 leading-relaxed">
           Der Server, der diese Seite ausliefert, verarbeitet technisch
           erforderliche Verbindungsdaten, etwa die IP-Adresse, damit die Seite
-          im Browser ankommt. Bilder, Schriften und das Video auf der Startseite liegen auf demselben
+          im Browser ankommt. Bilder und Schriften liegen auf demselben
           Server und werden nicht von externen Diensten geladen. Wir
           setzen dafür keine eigenen Analyse- oder Marketingwerkzeuge ein.
         </p>
@@ -64,8 +64,9 @@ export default function DatenschutzPage() {
         </h2>
         <p className="mt-4 leading-relaxed">
           Dein Warenkorb bleibt zunächst in deinem Browser und ist nach dem
-          Neuladen der Seite wieder leer. Erst wenn du auf „Per WhatsApp
-          bestellen“ klickst, wird er als Nachrichtentext an WhatsApp übergeben. Vorher
+          Neuladen der Seite wieder leer. Erst wenn du beim Bestellen
+          „WhatsApp“ wählst, wird er als Nachrichtentext an WhatsApp übergeben. Wählst du „E-Mail“,
+          landet er als Entwurf in deinem Mailprogramm. Vorher
           werden keine Daten an WhatsApp übertragen.
         </p>
         <p className="mt-4 leading-relaxed">
