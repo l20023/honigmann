@@ -1,0 +1,189 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { useCart } from "@/components/Cart";
+import { Comic, type ComicName } from "@/components/Comic";
+import { ProductArt } from "@/components/ProductArt";
+import { YearSlider } from "@/components/YearSlider";
+import { formatPrice } from "@/data/order";
+import { productById, type Product } from "@/data/products";
+
+type Stop = {
+  label: string;
+  season: string;
+  scene: ComicName;
+  product: Product;
+  tile: string;
+  text: string;
+  /** Führt von der Startseite zum passenden Kapitel im Honigwissen */
+  question: { text: string; href: string };
+  /** Ausführlichere Erklärung, nur im Honigwissen */
+  why: string;
+};
+
+function stop(id: string, data: Omit<Stop, "product" | "tile"> & { tile?: string }): Stop {
+  const product = productById(id)!;
+  return { tile: product.look.tile, ...data, product };
+}
+
+const stops: Stop[] = [
+  stop("fruehjahr", {
+    label: "Frühling",
+    season: "Frühling",
+    scene: "blueten",
+    text: "Obstbäume und Löwenzahn blühen. Die Bienen tragen den ersten Nektar des Jahres ein.",
+    question: { text: "Warum wird er fest?", href: "/honigwissen#konsistenz" },
+    why: "Der helle Nektar der ersten Blüten ergibt einen hellen, milden Honig. Er wird mit der Zeit oft fest.",
+  }),
+  stop("sommer", {
+    label: "Sommer",
+    season: "Sommer",
+    scene: "wiese",
+    text: "Klee, Brombeere und Linde sind dran. Der Honig wird voller und würziger.",
+    question: { text: "Wie koche ich mit Honig?", href: "/honigwissen#kueche" },
+    why: "Jetzt kommen viele Blüten zusammen. Welche gerade überwiegt, ändert sich von Jahr zu Jahr, und damit auch Farbe und Geschmack.",
+  }),
+  stop("wald", {
+    label: "Wald",
+    season: "Hochsommer im Wald",
+    scene: "baum",
+    text: "Statt Nektar sammeln die Bienen jetzt süßen Honigtau von Blättern und Nadeln.",
+    question: { text: "Warum ist er so dunkel?", href: "/honigwissen#farbe" },
+    why: "Honigtau stammt nicht aus Blüten. Kleine Läuse saugen Pflanzensaft und scheiden einen Teil des Zuckers wieder aus.",
+  }),
+  stop("tanne", {
+    label: "Tanne",
+    season: "Hochsommer unter Tannen",
+    scene: "tanne",
+    text: "Auch die Tanne liefert Honigtau. Das klappt nicht in jedem Jahr.",
+    question: { text: "Warum bleibt er flüssig?", href: "/honigwissen#konsistenz" },
+    why: "Tannenhonig enthält deutlich mehr Fruchtzucker als Traubenzucker. Deshalb kann er lange flüssig bleiben.",
+  }),
+  stop("met", {
+    label: "Winter",
+    season: "Winter",
+    scene: "winter",
+    tile: "#EFE3CF",
+    text: "Das Volk rückt eng zusammen, wärmt sich und lebt vom Vorrat. Für uns ist Zeit für Met.",
+    question: { text: "Wie lagere ich Honig?", href: "/honigwissen#lagern" },
+    why: "Die Bienen halten sich als dichte Traube warm. Ihr Brennstoff ist der Honig, den sie im Sommer eingelagert haben.",
+  }),
+];
+
+/**
+ * Regler durch das Bienenjahr. Verbindet Saison, Farbe und Honig.
+ * Auf der Startseite kurz mit Link ins Honigwissen, dort selbst mit Erklärung ("detailed").
+ */
+export function HoneyYear({ detailed = false }: { detailed?: boolean }) {
+  const [active, setActive] = useState(0);
+  const { addToCart } = useCart();
+  const { product, season, question, tile } = stops[active];
+  const pair = productById(product.pair);
+
+  const layer = (index: number) =>
+    index === active
+      ? "opacity-100"
+      : `invisible opacity-0 ${index < active ? "-translate-x-8" : "translate-x-8"}`;
+
+  return (
+    <section id="honigjahr" aria-labelledby="honigjahr-titel" style={{ backgroundColor: tile }} className="fade-color border-y dash px-4 py-12 sm:px-6">
+      <div className="mx-auto max-w-6xl">
+        <h2 id="honigjahr-titel" className="h-section text-center">
+          Ein Jahr im Glas
+        </h2>
+        <p className="lead mx-auto mt-3 max-w-5xl text-center">
+          Schieb die Biene durchs Jahr. Vom Frühling bis zum Tannenwald wird der Honig immer dunkler.
+        </p>
+
+        <div className="mx-auto mt-5 max-w-2xl">
+          <YearSlider
+            labels={stops.map((item) => item.label)}
+            active={active}
+            onSelect={setActive}
+            label="Honigjahr vom Frühling bis zum Winter"
+            valueText={`${season}: ${product.name}`}
+          />
+        </div>
+
+        <div className="mt-5 grid items-start gap-8 md:grid-cols-2 md:gap-12">
+          <div className="grid h-56 grid-cols-[56fr_44fr] items-end overflow-hidden sm:h-[19rem] lg:h-80" aria-hidden="true">
+            {stops.map((item, index) => (
+              <Comic
+                key={item.scene}
+                name={item.scene}
+                className={`fade col-start-1 row-start-1 h-56 w-full object-contain object-bottom sm:h-[19rem] lg:h-80 ${layer(index)}`}
+              />
+            ))}
+            {stops.map((item, index) => (
+              <ProductArt
+                key={item.product.id}
+                look={item.product.look}
+                className={`fade col-start-2 row-start-1 mx-auto h-44 w-auto sm:h-60 lg:h-64 ${layer(index)}`}
+              />
+            ))}
+          </div>
+          <div className="rounded-2xl border-[1.5px] border-ink bg-card p-5 sm:p-6">
+            {/* Alle Texte liegen übereinander, damit die Karte beim Wechsel nicht springt. */}
+            <div className="grid overflow-hidden">
+              {stops.map((item, index) => (
+                <StopText key={item.label} stop={item} detailed={detailed} hidden={index !== active} className={`fade col-start-1 row-start-1 ${layer(index)}`} />
+              ))}
+            </div>
+            <button type="button" onClick={() => addToCart(product.id, 1)} className="pill mt-6 !min-h-14 w-[calc(100%-4px)] !px-3">
+              In den Warenkorb{product.cents !== null && ` · ${formatPrice(product)}`}
+            </button>
+            {pair && (
+              <p className="mt-6">
+                Auch gut dazu:{" "}
+                <Link href={`/produkt/${pair.id}`} className="textlink font-bold">
+                  {pair.name}
+                </Link>
+              </p>
+            )}
+            {!detailed && (
+              <p className="mt-2">
+                <Link href={question.href} className="textlink inline-block py-1 font-bold">
+                  {question.text} →
+                </Link>
+              </p>
+            )}
+          </div>
+        </div>
+
+        {!detailed && (
+          <p className="mt-10 text-center">
+            <Link href="/honigwissen" className="pill pill-plain">
+              Lern mehr über Honig
+            </Link>
+          </p>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function StopText({ stop: { season, product, text, why }, detailed, hidden, className }: { stop: Stop; detailed: boolean; hidden: boolean; className: string }) {
+  const facts = [
+    ["Farbe", product.color],
+    ["Geschmack", product.tag],
+    ["Passt zu", product.goesWith],
+  ].filter(([, fact]) => fact);
+
+  return (
+    <div aria-hidden={hidden} className={className}>
+      <p className="text-sm font-bold">{season}</p>
+      <h3 className="h-sub mt-1">{product.name}</h3>
+      <p className="mt-3 leading-relaxed">{text}</p>
+      {detailed && <p className="mt-3 leading-relaxed">{why}</p>}
+      <dl className="mt-4 border-t dash">
+        {facts.map(([label, fact]) => (
+          <div key={label} className="grid grid-cols-[6.75rem_1fr] gap-2 border-b dash py-2.5">
+            <dt className="font-bold">{label}</dt>
+            <dd>{fact}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}

@@ -1,7 +1,5 @@
-"use client";
-
-import { ParallaxProvider } from "react-scroll-parallax";
+import { CartProvider } from "@/components/Cart";
 
 export function Providers({ children }: { children: React.ReactNode }) {
-  return <ParallaxProvider>{children}</ParallaxProvider>;
+  return <CartProvider>{children}</CartProvider>;
 }

@@ -1,29 +1,40 @@
-import type { Metadata } from "next";
-import { Geist, Nunito } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Caprasimo, Courier_Prime, Instrument_Serif } from "next/font/google";
+import { CartDrawer } from "@/components/CartDrawer";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Providers } from "@/components/Providers";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const body = Courier_Prime({
+  variable: "--font-body",
   subsets: ["latin"],
+  weight: ["400", "700"],
 });
 
-const nunito = Nunito({
-  variable: "--font-nunito",
+const display = Instrument_Serif({
+  variable: "--font-display",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: "400",
+  style: ["normal", "italic"],
+});
+
+const logo = Caprasimo({
+  variable: "--font-logo",
+  subsets: ["latin"],
+  weight: "400",
 });
 
 export const metadata: Metadata = {
   title: {
     default: "Imkerei Kustermann",
-    template: "%s – Imkerei Kustermann",
+    template: "%s | Imkerei Kustermann",
   },
   description:
     "Honig aus eigener Imkerei von Thomas Kustermann in Kirchheim unter Teck.",
 };
+
+export const viewport: Viewport = { themeColor: "#F7EBD9" };
 
 export default function RootLayout({
   children,
@@ -31,12 +42,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="de" className={`${geistSans.variable} ${nunito.variable}`}>
+    <html lang="de" className={`${body.variable} ${display.variable} ${logo.variable}`}>
       <body className="bg-ivory font-sans text-ink antialiased">
         <Providers>
           <Header />
           {children}
           <Footer />
+          <CartDrawer />
         </Providers>
       </body>
     </html>

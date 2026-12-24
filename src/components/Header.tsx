@@ -1,104 +1,81 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { useCart } from "@/components/Cart";
 
 const links = [
-  { href: "/#about", label: "Über mich" },
-  { href: "/#prices", label: "Produkte & Preise" },
-  { href: "/#faq", label: "FAQ" },
-  { href: "/#kontakt", label: "Kontakt" },
+  { href: "/#shop", label: "Shop" },
+  { href: "/honigwissen", label: "Honigwissen" },
+  { href: "/ueber-mich", label: "Über mich" },
+  { href: "#kontakt", label: "Kontakt" },
 ];
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const { order, setOpen: setCartOpen } = useCart();
+  const close = () => setOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 h-[4.5rem] border-b border-line bg-ivory/95 text-ink backdrop-blur-md">
-      <div className="flex h-full items-center justify-between gap-3 pl-3 pr-2 sm:pr-6">
-        <Link
-          href="/"
-          aria-label="Imkerei Kustermann, Startseite"
-          className="shrink-0"
-          onClick={() => setOpen(false)}
-        >
-          <Image
-            src="/honeycomb.png"
-            alt=""
-            width={44}
-            height={44}
-            priority
-            className="h-10 w-10 brightness-0 opacity-60 sm:h-11 sm:w-11"
-          />
+    <header className="sticky top-0 z-50 h-16 border-b dash bg-ivory">
+      <div className="mx-auto grid h-full max-w-[90rem] grid-cols-[1fr_auto_1fr] items-center px-3 sm:px-6">
+        <div>
+          <button
+            type="button"
+            className="-ml-1 flex h-12 w-12 items-center justify-center md:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Menü schließen" : "Menü öffnen"}
+            onClick={() => setOpen((current) => !current)}
+          >
+            <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+              <path d={open ? "M6 6l12 12M18 6L6 18" : "M3 7h18M3 12h18M3 17h18"} />
+            </svg>
+          </button>
+          <nav className="hidden md:block" aria-label="Hauptnavigation">
+            <ul className="flex gap-6">
+              {links.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="py-3 font-bold decoration-2 underline-offset-4 hover:underline">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+        <Link href="/" onClick={close} aria-label="Imkerei Kustermann, Startseite" className="py-2">
+          <span className="font-logo text-[1.65rem] leading-none sm:text-3xl">Kustermann</span>
         </Link>
         <button
           type="button"
-          className="flex h-11 w-11 items-center justify-center sm:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          aria-label={open ? "Menü schließen" : "Menü öffnen"}
-          onClick={() => setOpen((current) => !current)}
+          onClick={() => {
+            close();
+            setCartOpen(true);
+          }}
+          aria-label={`Warenkorb öffnen, ${order.count} Artikel`}
+          className="flex h-11 items-center justify-self-end whitespace-nowrap rounded-full px-2 font-bold md:border-[1.5px] md:border-ink md:bg-card md:px-5"
         >
-          {open ? <CloseIcon /> : <MenuIcon />}
+          <span className="hidden md:inline">Warenkorb&nbsp;</span>[{order.count}]
         </button>
-        <nav className="hidden sm:block" aria-label="Hauptnavigation">
-          <NavList onNavigate={() => setOpen(false)} />
-        </nav>
       </div>
       {open && (
         <nav
           id="mobile-menu"
           aria-label="Hauptnavigation"
-          className="absolute inset-x-0 top-full border-b border-line bg-ivory px-3 py-2 shadow-sm sm:hidden"
+          className="absolute inset-x-0 top-full h-[calc(100dvh-4rem)] overflow-y-auto bg-ivory px-5 pt-4 md:hidden"
         >
-          <NavList stacked onNavigate={() => setOpen(false)} />
+          <ul className="divide-y divide-dashed divide-ink">
+            {links.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} onClick={close} className="title block py-5 text-5xl">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </nav>
       )}
     </header>
-  );
-}
-
-function NavList({
-  stacked = false,
-  onNavigate,
-}: {
-  stacked?: boolean;
-  onNavigate: () => void;
-}) {
-  return (
-    <ul className={stacked ? "flex flex-col" : "flex flex-wrap justify-end gap-x-4 text-sm lg:gap-x-6 lg:text-base"}>
-      {links.map((link) => (
-        <li key={link.href}>
-          <Link
-            href={link.href}
-            onClick={onNavigate}
-            className={
-              stacked
-                ? "block py-3 text-lg text-ink"
-                : "text-ink transition-colors hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-honey"
-            }
-          >
-            {link.label}
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function MenuIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true" fill="none">
-      <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function CloseIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true" fill="none">
-      <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-    </svg>
   );
 }

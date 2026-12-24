@@ -3,22 +3,143 @@
 @tailwind utilities;
 
 :root {
-  --background: #fbf7f1;
-  --foreground: #4a4038;
+  --background: #f7ebd9;
+  --foreground: #2b1c10;
 }
 
-html {
+/* Weich nur bei Klicks auf der Seite. Beim Öffnen eines Links mit Sprungziel sofort. */
+html:focus-within {
   scroll-behavior: smooth;
 }
 
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 section[id],
-footer[id] {
-  scroll-margin-top: 5.5rem;
+footer[id],
+h2[id] {
+  scroll-margin-top: 4rem;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
+}
+
+::selection {
+  background: #f6b93b;
+}
+
+:focus-visible {
+  outline: 2px solid #2b1c10;
+  outline-offset: 3px;
+}
+
+@layer components {
+  /* Knopf mit kariertem Schatten, der beim Drücken einsinkt */
+  .pill {
+    @apply relative isolate inline-flex min-h-12 items-center justify-center rounded-full px-6 text-center font-bold text-ink;
+    --face: #f6b93b;
+  }
+
+  .pill::before,
+  .pill::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid #2b1c10;
+    border-radius: inherit;
+  }
+
+  .pill::before {
+    z-index: -1;
+    background: var(--face);
+    transition: transform 120ms ease-out;
+  }
+
+  .pill::after {
+    z-index: -2;
+    transform: translate(4px, 4px);
+    background: repeating-conic-gradient(#2b1c10 0 25%, #fff8ec 0 50%) 0 0 / 4px 4px;
+  }
+
+  .pill:active::before {
+    transform: translate(4px, 4px);
+  }
+
+  .pill-plain {
+    --face: #fff8ec;
+  }
+
+  .textlink {
+    @apply underline decoration-ink decoration-1 underline-offset-4 hover:decoration-2;
+  }
+
+  .title {
+    @apply font-display font-normal leading-[0.98] tracking-[-0.025em];
+    text-wrap: balance;
+  }
+
+  /* Größenstufen: Seite, Abschnitt, Unterpunkt, Eintrag. Jede Stufe ist deutlich kleiner als die vorige. */
+  .h-page {
+    @apply title text-[3.9rem] max-[359px]:text-[3.3rem] sm:text-8xl;
+  }
+
+  .h-section {
+    @apply title text-[3.25rem] max-[359px]:text-5xl sm:text-7xl;
+  }
+
+  .h-sub {
+    @apply title text-[1.85rem] sm:text-4xl;
+  }
+
+  .h-item {
+    @apply title text-[1.35rem] leading-[1.05] tracking-[-0.01em] sm:text-2xl;
+  }
+
+  .lead {
+    @apply leading-relaxed sm:text-lg;
+    text-wrap: pretty;
+  }
+
+  /* Weicher Wechsel zwischen übereinanderliegenden Ebenen */
+  .fade {
+    transition:
+      opacity 320ms ease 110ms,
+      transform 460ms cubic-bezier(0.22, 0.8, 0.3, 1) 60ms,
+      visibility 0ms;
+  }
+
+  /* Das Alte geht schnell, damit sich Texte nicht überlagern. */
+  .fade.invisible {
+    transition:
+      opacity 130ms ease,
+      transform 0ms 130ms,
+      visibility 0ms 130ms;
+  }
+
+  .fade-color {
+    transition: background-color 520ms ease;
+  }
+
+  .tag {
+    @apply inline-flex items-center rounded-full border-[1.5px] border-ink px-3 py-0.5 text-sm font-bold;
+  }
+
+  .dash {
+    @apply border-dashed border-ink;
+  }
+}
+
+@media (hover: hover) {
+  .pill:hover::before {
+    transform: translate(2px, 2px);
+  }
+
+  .pill:active::before {
+    transform: translate(4px, 4px);
+  }
 }
 
 summary {
@@ -29,20 +150,83 @@ summary::-webkit-details-marker {
   display: none;
 }
 
-details summary .when-open {
+details .when-open,
+details[open] .when-closed {
   display: none;
 }
 
-details[open] summary .when-closed {
-  display: none;
-}
-
-details[open] summary .when-open {
+details[open] .when-open {
   display: inline;
 }
 
+/* Regler durchs Honigjahr */
+.year-slider {
+  position: relative;
+  height: 3.25rem;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.year-track {
+  position: absolute;
+  inset: 1rem 0;
+  border: 1.5px solid #2b1c10;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f7d565 10%, #e79a24 30%, #8a4218 50%, #3b1c0e 70%, #f0b64a 90%);
+}
+
+/* Reicht von der Mitte der ersten bis zur Mitte der letzten Station. */
+.year-lane {
+  position: absolute;
+  inset: 0 10%;
+  pointer-events: none;
+  will-change: transform;
+  transition: transform 520ms cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.year-lane[data-dragging="true"] {
+  transition-duration: 70ms;
+}
+
+.year-bee {
+  position: absolute;
+  left: -1.625rem;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 2px solid #2b1c10;
+  border-radius: 999px;
+  background: #fff8ec url("/comic/biene.svg") center / 74% no-repeat;
+}
+
+.drawer[open] {
+  animation: drawer 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.drawer::backdrop {
+  background: rgb(43 28 16 / 0.45);
+}
+
+@keyframes drawer {
+  from {
+    transform: translateX(100%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html:focus-within {
     scroll-behavior: auto;
+  }
+
+  .drawer[open] {
+    animation: none;
+  }
+
+  .fade,
+  .fade.invisible,
+  .fade-color,
+  .year-lane {
+    transition: none;
   }
 }

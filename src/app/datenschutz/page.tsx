@@ -11,24 +11,24 @@ export default function DatenschutzPage() {
   return (
     <main className="px-6 py-16 sm:py-20">
       <article className="mx-auto max-w-2xl">
-        <p className="text-sm font-medium uppercase tracking-[0.16em] text-gold">
+        <p className="font-medium text-muted">
           Imkerei Kustermann
         </p>
-        <h1 className="mt-3 font-display text-4xl sm:text-5xl">Datenschutz</h1>
+        <h1 className="title mt-3 text-5xl sm:text-6xl">Datenschutz</h1>
         <p className="mt-6 leading-relaxed text-muted">
           Diese Hinweise beschreiben, was diese Website tatsächlich tut. Es gibt
           kein Kontaktformular, keinen Newsletter und keine eingebundenen
           Kartendienste.
         </p>
 
-        <h2 className="mt-12 font-display text-3xl">Verantwortlicher</h2>
+        <h2 className="mt-12 title text-3xl">Verantwortlicher</h2>
         <div className="mt-4 space-y-1 leading-relaxed">
           <p>Thomas Kustermann</p>
           <p>Pfaffenhalde 41</p>
           <p>73230 Kirchheim unter Teck</p>
           <p>
             Telefon:{" "}
-            <a href="tel:+4970219825382" className="text-gold underline underline-offset-4">
+            <a href="tel:+4970219825382" className="textlink">
               +49 7021 9825382
             </a>
           </p>
@@ -36,36 +36,62 @@ export default function DatenschutzPage() {
             E-Mail:{" "}
             <a
               href="mailto:honigmann@ymail.com"
-              className="text-gold underline underline-offset-4"
+              className="textlink"
             >
               honigmann@ymail.com
             </a>
           </p>
         </div>
 
-        <h2 className="mt-12 font-display text-3xl">Aufruf der Website</h2>
+        <h2 className="mt-12 title text-3xl">Aufruf der Website</h2>
         <p className="mt-4 leading-relaxed">
           Der Server, der diese Seite ausliefert, verarbeitet technisch
           erforderliche Verbindungsdaten, etwa die IP-Adresse, damit die Seite
-          im Browser ankommt. Das Video auf der Startseite liegt auf demselben
-          Server und wird nicht von einem externen Videodienst geladen. Wir
+          im Browser ankommt. Bilder, Schriften und das Video auf der Startseite liegen auf demselben
+          Server und werden nicht von externen Diensten geladen. Wir
           setzen dafür keine eigenen Analyse- oder Marketingwerkzeuge ein.
         </p>
 
-        <h2 className="mt-12 font-display text-3xl">Kontakt</h2>
+        <h2 className="mt-12 title text-3xl">Kontakt</h2>
         <p className="mt-4 leading-relaxed">
           Wenn du anrufst oder eine E-Mail schreibst, nimmst du den Kontakt
           selbst auf. Die Angaben gelangen an den jeweiligen Telefon- oder
           E-Mail-Anbieter und an mich, damit ich dir antworten kann.
         </p>
 
-        <h2 className="mt-12 font-display text-3xl">Cookies</h2>
+        <h2 id="whatsapp" className="mt-12 scroll-mt-24 title text-3xl">
+          Bestellung per WhatsApp
+        </h2>
+        <p className="mt-4 leading-relaxed">
+          Dein Warenkorb bleibt zunächst in deinem Browser und ist nach dem
+          Neuladen der Seite wieder leer. Erst wenn du auf „Per WhatsApp
+          bestellen“ klickst, wird er als Nachrichtentext an WhatsApp übergeben. Vorher
+          werden keine Daten an WhatsApp übertragen.
+        </p>
+        <p className="mt-4 leading-relaxed">
+          Wenn du die Nachricht sendest, erhalte ich deine Telefonnummer, deinen
+          Profilnamen und den Inhalt der Nachricht. Ich nutze diese Angaben, um
+          deine Anfrage zu beantworten und die Bestellung abzuwickeln (Art. 6
+          Abs. 1 lit. b DSGVO). Anbieter ist die WhatsApp Ireland Limited, die
+          Daten auch in den USA verarbeiten kann. Näheres steht in der{" "}
+          <a
+            href="https://www.whatsapp.com/legal/privacy-policy-eea"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="textlink"
+          >
+            Datenschutzrichtlinie von WhatsApp
+          </a>
+          . Du kannst stattdessen jederzeit anrufen oder eine E-Mail schreiben.
+        </p>
+
+        <h2 className="mt-12 title text-3xl">Cookies</h2>
         <p className="mt-4 leading-relaxed">
           Diese Website setzt selbst keine Cookies. Es findet keine Reichweitenmessung
           und keine Werbung statt.
         </p>
 
-        <h2 className="mt-12 font-display text-3xl">Deine Rechte</h2>
+        <h2 className="mt-12 title text-3xl">Deine Rechte</h2>
         <p className="mt-4 leading-relaxed">
           Du kannst Auskunft, Berichtigung, Löschung oder Einschränkung der
           Verarbeitung verlangen, soweit dazu Daten bei mir vorliegen. Außerdem
@@ -75,7 +101,7 @@ export default function DatenschutzPage() {
         </p>
 
         <p className="mt-12">
-          <Link href="/" className="text-gold underline underline-offset-4">
+          <Link href="/" className="textlink">
             Zur Startseite
           </Link>
         </p>
