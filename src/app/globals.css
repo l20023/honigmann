@@ -12,8 +12,36 @@ html:focus-within {
   scroll-behavior: smooth;
 }
 
-html:has(dialog[open]) {
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Hinter offenen Fenstern scrollt nichts mit. */
+html:has(dialog[data-open]) {
   overflow: hidden;
+}
+
+@media (max-width: 1023px) {
+  html:has(.menu[data-open="true"]) {
+    overflow: hidden;
+  }
+}
+
+/* Schnelles Tippen auf Plus und Minus soll am iPhone nicht zoomen. */
+a,
+button,
+summary {
+  touch-action: manipulation;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Nichts im Inhalt darf die Seite breiter machen als das Handy. "clip" lässt die mitlaufende Zurück-Leiste heil. */
+main,
+footer {
+  overflow-x: clip;
 }
 
 section[id],
@@ -73,7 +101,25 @@ body {
   }
 
   .textlink {
-    @apply underline decoration-ink decoration-1 underline-offset-4 hover:decoration-2;
+    @apply underline decoration-ink decoration-1 underline-offset-4 hover:decoration-2 active:decoration-honey active:decoration-4;
+  }
+
+  /* Kleine Bedienelemente geben beim Tippen kurz nach. */
+  .press {
+    transition: transform 140ms ease-out;
+  }
+
+  .press:active {
+    transform: scale(0.95);
+  }
+
+  .card-tile,
+  .card-art {
+    transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .card:has(h3 a:active) .card-tile {
+    transform: scale(0.97);
   }
 
   .title {
@@ -133,6 +179,10 @@ body {
 }
 
 @media (hover: hover) {
+  .card:has(h3 a:hover) .card-art {
+    transform: translateY(-6px);
+  }
+
   .pill:hover::before {
     transform: translate(2px, 2px);
   }
@@ -162,6 +212,8 @@ details[open] .when-open {
 /* Regler durchs Honigjahr */
 .year-slider {
   position: relative;
+  /* Die Bahn der Biene ist so breit wie der Regler und ragt beim Verschieben rechts hinaus. */
+  overflow: hidden;
   height: 3.25rem;
   cursor: pointer;
   touch-action: pan-y;
@@ -200,32 +252,233 @@ details[open] .when-open {
   background: #fff8ec url("/comic/biene.svg") center / 74% no-repeat;
 }
 
-.drawer[open] {
-  animation: drawer 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+/* Bleibt eine Karte in der letzten Reihe übrig, nimmt sie die ganze Breite. */
+@media (max-width: 639px) {
+  .shop-grid > :last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
+
+  .shop-grid > :last-child:nth-child(odd) .card-tile {
+    aspect-ratio: 5 / 3;
+  }
+
+  /* Gleicher Rand wie in den schmalen Karten, damit das Glas gleich groß ist. */
+  .shop-grid > :last-child:nth-child(odd) .card-art svg {
+    padding: 0.875rem;
+  }
 }
 
-.drawer::backdrop {
-  background: rgb(43 28 16 / 0.45);
+/* Drei Striche werden zum Kreuz. */
+.burger path {
+  transition:
+    transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 120ms ease;
 }
 
-.sheet[open] {
-  animation: sheet 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+.burger path:nth-child(1) {
+  transform-origin: 12px 7px;
 }
 
+.burger path:nth-child(3) {
+  transform-origin: 12px 17px;
+}
+
+.burger[data-open="true"] path:nth-child(1) {
+  transform: translateY(5px) rotate(45deg);
+}
+
+.burger[data-open="true"] path:nth-child(2) {
+  opacity: 0;
+}
+
+.burger[data-open="true"] path:nth-child(3) {
+  transform: translateY(-5px) rotate(-45deg);
+}
+
+/* Handymenü: blendet auf, die Einträge rücken kurz nacheinander nach. */
+.menu {
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 140ms ease,
+    visibility 0ms 140ms;
+}
+
+.menu[data-open="true"] {
+  visibility: visible;
+  opacity: 1;
+  transition:
+    opacity 180ms ease,
+    visibility 0ms;
+}
+
+.menu[data-open="true"] li > * {
+  animation: menu-item 280ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.menu li:nth-child(2) > * {
+  animation-delay: 35ms;
+}
+
+.menu li:nth-child(3) > * {
+  animation-delay: 70ms;
+}
+
+.menu li:nth-child(4) > * {
+  animation-delay: 105ms;
+}
+
+@keyframes menu-item {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* Fenster: herein etwas ruhiger, hinaus schneller. Übergänge statt Keyframes, damit ein Tipp dazwischen sie umkehrt. */
+.drawer,
+.sheet {
+  transition: transform 200ms cubic-bezier(0.3, 0.2, 0.6, 1);
+}
+
+.drawer {
+  transform: translateX(100%);
+}
+
+.sheet {
+  transform: translateY(100dvh);
+}
+
+.drawer[data-open],
+.sheet[data-open] {
+  transform: none;
+  transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.drawer::backdrop,
 .sheet::backdrop {
   background: rgb(43 28 16 / 0.45);
+  opacity: 0;
+  transition: opacity 200ms ease;
 }
 
-@keyframes sheet {
+.drawer[data-open]::backdrop,
+.sheet[data-open]::backdrop {
+  opacity: 1;
+}
+
+/* Zahlen rollen in die Richtung, in die sie sich ändern. */
+.roll {
+  display: inline-grid;
+  overflow: clip;
+}
+
+.roll > * {
+  grid-area: 1 / 1;
+}
+
+.roll-in {
+  animation: roll-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.roll-out {
+  animation: roll-out 220ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.roll[data-up="true"] {
+  --roll: 100%;
+}
+
+.roll[data-up="false"] {
+  --roll: -100%;
+}
+
+@keyframes roll-in {
   from {
-    transform: translateY(100dvh);
+    transform: translateY(var(--roll));
+    opacity: 0;
   }
 }
 
-@keyframes drawer {
-  from {
-    transform: translateX(100%);
+@keyframes roll-out {
+  to {
+    transform: translateY(calc(var(--roll) * -1));
+    opacity: 0;
   }
+}
+
+/*
+  Honigwissen: Der Text steht still, damit man ihn lesen kann. Bewegung gibt es an zwei Stellen.
+  Die Figuren richten sich beim Hereinscrollen auf, und nach dem Sprung zu einem Thema
+  streicht ein Marker über die Überschrift. Ohne Unterstützung im Browser bleibt alles einfach stehen.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .hop {
+      transform-origin: 50% 100%;
+      animation: hop linear backwards;
+      animation-timeline: view();
+      animation-range: entry 15% entry 100%;
+    }
+  }
+
+  .marker[data-on] {
+    animation: marker 1900ms 450ms ease-out backwards;
+  }
+}
+
+.marker {
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  background: linear-gradient(#f6b93b, #f6b93b) no-repeat 0 82% / 0 34%;
+}
+
+@keyframes hop {
+  from {
+    transform: translateY(14px) rotate(-7deg) scale(0.82);
+  }
+
+  70% {
+    transform: translateY(0) rotate(2deg) scale(1.03);
+  }
+}
+
+@keyframes marker {
+  0% {
+    background-size: 0 34%;
+  }
+
+  25%,
+  75% {
+    background-position: 0 82%;
+    background-size: 100% 34%;
+  }
+
+  76%,
+  100% {
+    background-position: 100% 82%;
+  }
+
+  100% {
+    background-size: 0 34%;
+  }
+}
+
+/* Die Quellen klappen weich auf, wo der Browser es kann. */
+:root {
+  interpolate-size: allow-keywords;
+}
+
+details::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    content-visibility 240ms allow-discrete;
+}
+
+details[open]::details-content {
+  height: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -233,15 +486,31 @@ details[open] .when-open {
     scroll-behavior: auto;
   }
 
-  .drawer[open],
-  .sheet[open] {
-    animation: none;
-  }
-
+  .drawer,
+  .drawer[data-open],
+  .sheet,
+  .sheet[data-open],
+  .menu,
+  .menu[data-open="true"],
+  .burger path,
+  .press,
+  .pill::before,
+  .card-tile,
+  .card-art,
   .fade,
   .fade.invisible,
   .fade-color,
-  .year-lane {
+  .year-lane,
+  details::details-content {
     transition: none;
+  }
+
+  .menu[data-open="true"] li > *,
+  .roll-in {
+    animation: none;
+  }
+
+  .roll-out {
+    display: none;
   }
 }

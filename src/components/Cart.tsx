@@ -1,8 +1,10 @@
 "use client";
 
-import { createContext, useCallback, useContext, useMemo, useState } from "react";
+import { usePathname } from "next/navigation";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { maxQuantity, summarizeOrder, type OrderSummary, type Quantities } from "@/data/order";
 import { products } from "@/data/products";
+import { cartKey, loadCart, saveCart } from "@/data/savedCart";
 
 type Contact = { topic: "order" | "question"; isOpen: boolean };
 
@@ -10,6 +12,8 @@ type Cart = {
   quantities: Quantities;
   order: OrderSummary;
   addToCart: (id: string, quantity: number) => void;
+  /** Zuletzt hineingelegt. Bei jedem Hinzufügen ein neues Objekt, damit die Bewegung neu startet. */
+  added: { id: string } | null;
   setQuantity: (id: string, quantity: number) => void;
   isOpen: boolean;
   setOpen: (open: boolean) => void;
@@ -21,9 +25,11 @@ type Cart = {
 
 const CartContext = createContext<Cart | null>(null);
 
-// Der Warenkorb lebt nur im Speicher und ist nach dem Neuladen leer. So steht es auch im Datenschutz.
+// Der Warenkorb wird im Browser gemerkt, siehe savedCart.ts. So steht es auch im Datenschutz.
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [quantities, setQuantities] = useState<Quantities>({});
+  const latest = useRef<Quantities>({});
+  const [added, setAdded] = useState<Cart["added"]>(null);
   const [isOpen, setOpen] = useState(false);
   const [contact, setContact] = useState<Contact>({ topic: "question", isOpen: false });
 
@@ -31,23 +37,43 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   // Das Thema bleibt beim Schließen stehen. Sonst ändert sich der Link, bevor der Browser ihn öffnet.
   const closeContact = useCallback(() => setContact((current) => ({ ...current, isOpen: false })), []);
 
-  const setQuantity = useCallback(
-    (id: string, quantity: number) => setQuantities((current) => ({ ...current, [id]: quantity })),
-    [],
-  );
+  // Wer mit dem Zurück-Knopf des Handys die Seite wechselt, soll dort keinen offenen Warenkorb vorfinden.
+  const pathname = usePathname();
+  useEffect(() => {
+    setOpen(false);
+    closeContact();
+  }, [pathname, closeContact]);
+
+  // Erst nach dem Laden lesen, der Server kennt den Warenkorb nicht. Danach gleichen sich offene Tabs ab.
+  useEffect(() => {
+    const load = () => {
+      latest.current = loadCart();
+      setQuantities(latest.current);
+    };
+    const handleStorage = (event: StorageEvent) => {
+      if (event.key === cartKey || event.key === null) load();
+    };
+    load();
+    window.addEventListener("storage", handleStorage);
+    return () => window.removeEventListener("storage", handleStorage);
+  }, []);
+
+  const setQuantity = useCallback((id: string, quantity: number) => {
+    latest.current = { ...latest.current, [id]: quantity };
+    setQuantities(latest.current);
+    saveCart(latest.current);
+  }, []);
   const addToCart = useCallback(
     (id: string, quantity: number) => {
-      setQuantities((current) => ({
-        ...current,
-        [id]: Math.min(maxQuantity, (current[id] ?? 0) + quantity),
-      }));
+      setQuantity(id, Math.min(maxQuantity, (latest.current[id] ?? 0) + quantity));
+      setAdded({ id });
       setOpen(true);
     },
-    [],
+    [setQuantity],
   );
   const value = useMemo(
-    () => ({ quantities, order: summarizeOrder(products, quantities), addToCart, setQuantity, isOpen, setOpen, contact, openContact, closeContact }),
-    [quantities, addToCart, setQuantity, isOpen, contact, openContact, closeContact],
+    () => ({ quantities, order: summarizeOrder(products, quantities), addToCart, added, setQuantity, isOpen, setOpen, contact, openContact, closeContact }),
+    [quantities, addToCart, added, setQuantity, isOpen, contact, openContact, closeContact],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

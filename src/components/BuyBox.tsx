@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useCart } from "@/components/Cart";
 import { QuantityStepper } from "@/components/QuantityStepper";
+import { RollingNumber } from "@/components/RollingNumber";
 import { formatCents } from "@/data/order";
 import type { Product } from "@/data/products";
 
@@ -23,9 +24,17 @@ export function BuyBox({ product }: { product: Product }) {
           addToCart(product.id, quantity);
           setQuantity(1);
         }}
-        className="pill mb-1 mt-5 !min-h-14 w-[calc(100%-4px)] !px-3"
+        className="pill mb-1 mt-5 !min-h-14 w-[calc(100%-4px)] whitespace-nowrap !px-3 max-[359px]:text-sm"
       >
-        In den Warenkorb{product.cents !== null && ` · ${formatCents(product.cents * quantity)}`}
+        <span>
+          In den Warenkorb
+          {product.cents !== null && (
+            <>
+              {" · "}
+              <RollingNumber value={product.cents * quantity} text={formatCents(product.cents * quantity)} />
+            </>
+          )}
+        </span>
       </button>
     </div>
   );

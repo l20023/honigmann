@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function DatenschutzPage() {
   return (
-    <main className="px-6 py-16 sm:py-20">
+    <main className="px-4 py-14 sm:px-6 sm:py-20">
       <article className="mx-auto max-w-2xl">
         <p className="font-medium text-muted">
           Imkerei Kustermann
@@ -59,12 +59,22 @@ export default function DatenschutzPage() {
           E-Mail-Anbieter und an mich, damit ich dir antworten kann.
         </p>
 
+        <h2 className="mt-12 title text-3xl">Warenkorb</h2>
+        <p className="mt-4 leading-relaxed">
+          Damit dein Warenkorb nach dem Neuladen noch da ist, merkt ihn sich dein
+          Browser auf deinem Gerät (Local Storage). Gespeichert werden nur die
+          Produkte, die Mengen und der Zeitpunkt der letzten Änderung. Nach 30
+          Tagen gilt er nicht mehr und wird beim nächsten Besuch gelöscht. Du
+          kannst ihn jederzeit selbst leeren. An mich wird dabei nichts
+          übertragen. Das Speichern ist für den Warenkorb nötig (§ 25 Abs. 2
+          Nr. 2 TDDDG).
+        </p>
+
         <h2 id="whatsapp" className="mt-12 scroll-mt-24 title text-3xl">
           Bestellung per WhatsApp
         </h2>
         <p className="mt-4 leading-relaxed">
-          Dein Warenkorb bleibt zunächst in deinem Browser und ist nach dem
-          Neuladen der Seite wieder leer. Erst wenn du beim Bestellen
+          Dein Warenkorb bleibt zunächst in deinem Browser. Erst wenn du beim Bestellen
           „WhatsApp“ wählst, wird er als Nachrichtentext an WhatsApp übergeben. Wählst du „E-Mail“,
           landet er als Entwurf in deinem Mailprogramm. Vorher
           werden keine Daten an WhatsApp übertragen.
@@ -88,7 +98,8 @@ export default function DatenschutzPage() {
 
         <h2 className="mt-12 title text-3xl">Cookies</h2>
         <p className="mt-4 leading-relaxed">
-          Diese Website setzt selbst keine Cookies. Es findet keine Reichweitenmessung
+          Diese Website setzt selbst keine Cookies. Nur dein Warenkorb wird wie
+          oben beschrieben in deinem Browser gemerkt. Es findet keine Reichweitenmessung
           und keine Werbung statt.
         </p>
 
@@ -102,7 +113,7 @@ export default function DatenschutzPage() {
         </p>
 
         <p className="mt-12">
-          <Link href="/" className="textlink">
+          <Link href="/" className="textlink inline-block py-2.5">
             Zur Startseite
           </Link>
         </p>

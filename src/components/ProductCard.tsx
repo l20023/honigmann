@@ -11,12 +11,12 @@ export function ProductCard({ product }: { product: Product }) {
   const basePrice = formatBasePrice(product);
 
   return (
-    <li className="relative flex flex-col text-center">
-      <div style={{ backgroundColor: product.look.tile }} className="relative aspect-[4/5] overflow-hidden lg:aspect-square rounded-2xl">
-        <div className="absolute inset-x-0 bottom-0 top-9 lg:top-10">
+    <li className="card relative flex flex-col text-center">
+      <div style={{ backgroundColor: product.look.tile }} className="card-tile relative aspect-[4/5] overflow-hidden lg:aspect-square rounded-2xl">
+        <div className="card-art absolute inset-x-0 bottom-0 top-9 lg:top-10">
           <ProductVisual product={product} sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw" />
         </div>
-        <span className="tag absolute left-2.5 top-2.5 text-xs">{product.tag}</span>
+        <span className="tag absolute left-2.5 top-2.5 whitespace-nowrap text-xs max-[359px]:px-2 max-[359px]:text-[0.68rem]">{product.tag}</span>
       </div>
       <h3 className="h-item mt-3">
         <Link href={`/produkt/${product.id}`} className="after:absolute after:inset-0">

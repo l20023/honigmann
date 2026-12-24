@@ -40,20 +40,21 @@ export default async function ProductPage({ params }: Props) {
     <main>
       <BackBar />
       <div className="md:grid md:min-h-[calc(100svh-7rem)] md:grid-cols-2">
-        <div style={{ backgroundColor: product.look.tile }} className="relative h-[46svh] md:h-auto">
+        <div style={{ backgroundColor: product.look.tile }} className="relative h-[38svh] md:h-auto">
           <ProductVisual product={product} sizes="(min-width: 768px) 50vw, 100vw" />
         </div>
-        <div className="flex flex-col justify-center px-4 pb-14 pt-8 sm:px-12 lg:px-20">
+        <div className="flex flex-col justify-center px-4 pb-14 pt-6 md:pt-8 sm:px-12 lg:px-20">
           <h1 className="h-section text-center">{product.name}</h1>
-          <p className="mt-3 text-center text-lg">
+          <p className="mt-2 text-balance text-center text-lg">
             {formatPrice(product)}, {product.size}
             {basePrice && <span className="block text-sm">{basePrice}</span>}
           </p>
-          <div className="mt-7 rounded-2xl border-[1.5px] border-ink bg-card p-5 sm:p-7">
-            <p className="leading-relaxed">{product.about}</p>
+          <div className="mt-5 rounded-2xl border-[1.5px] border-ink bg-card p-5 sm:p-7">
+            <BuyBox key={product.id} product={product} />
+            <p className="mt-6 leading-relaxed">{product.about}</p>
             <p className="mt-3 leading-relaxed">{product.taste}</p>
             {facts.length > 0 && (
-              <dl className="mt-4 border-t dash">
+              <dl className="mt-4 border-t dash [&>:last-child]:border-b-0 [&>:last-child]:pb-0">
                 {facts.map(([label, text]) => (
                   <div key={label} className="grid grid-cols-[6.75rem_1fr] gap-2 border-b dash py-2.5">
                     <dt className="font-bold">{label}</dt>
@@ -62,13 +63,10 @@ export default async function ProductPage({ params }: Props) {
                 ))}
               </dl>
             )}
-            <div className="mt-6">
-              <BuyBox key={product.id} product={product} />
-            </div>
           </div>
           {product.group === "honig" && (
             <p className="mx-auto mt-6 max-w-md text-center text-sm leading-relaxed">
-              Aus meiner eigenen Imkerei in Kirchheim unter Teck. Das garantiere ich mit meinem Namen.
+              Von meinen eigenen Bienen, aus meiner Imkerei in Kirchheim unter Teck. Dafür stehe ich mit meinem Namen.
               <span className="title mt-2 block text-2xl italic">Thomas Kustermann</span>
             </p>
           )}

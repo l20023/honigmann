@@ -10,6 +10,7 @@ import { formatPrice } from "@/data/order";
 import { productById, type Product } from "@/data/products";
 
 type Stop = {
+  /** Beschriftung am Regler, mit weichem Trennstrich für schmale Handys */
   label: string;
   season: string;
   scene: ComicName;
@@ -27,36 +28,38 @@ function stop(id: string, data: Omit<Stop, "product" | "tile"> & { tile?: string
   return { tile: product.look.tile, ...data, product };
 }
 
+// Jahreszeiten nach der Bayerischen Landesanstalt (LWG): Frühsommer ist Juni, Juli heißt hier Hochsommer (dort Sommer), Spätsommer ab August.
+// Die Waldtracht mit Fichte und Weißtanne geht dort von Mitte Juni bis Anfang August.
 const stops: Stop[] = [
   stop("fruehjahr", {
     label: "Frühling",
     season: "Frühling",
     scene: "blueten",
-    text: "Obstbäume und Löwenzahn blühen. Die Bienen tragen den ersten Nektar des Jahres ein.",
+    text: "Obstbäume und Löwenzahn blühen. Nach dem langen Winter haben es die Bienen eilig.",
     question: { text: "Warum wird er fest?", href: "/honigwissen#konsistenz" },
     why: "Der helle Nektar der ersten Blüten ergibt einen hellen, milden Honig. Er wird mit der Zeit oft fest.",
   }),
   stop("sommer", {
-    label: "Sommer",
-    season: "Sommer",
+    label: "Früh\u00adsommer",
+    season: "Frühsommer",
     scene: "wiese",
-    text: "Klee, Brombeere und Linde sind dran. Der Honig wird voller und würziger.",
+    text: "Erst blühen Klee und Brombeere, dann kommt die Linde. Im Glas wird es voller und würziger.",
     question: { text: "Wie koche ich mit Honig?", href: "/honigwissen#kueche" },
     why: "Jetzt kommen viele Blüten zusammen. Welche gerade überwiegt, ändert sich von Jahr zu Jahr, und damit auch Farbe und Geschmack.",
   }),
   stop("wald", {
-    label: "Wald",
+    label: "Hoch\u00adsommer",
     season: "Hochsommer im Wald",
     scene: "baum",
-    text: "Statt Nektar sammeln die Bienen jetzt süßen Honigtau von Blättern und Nadeln.",
+    text: "Jetzt ist der Wald dran. Statt Nektar holen die Bienen süßen Honigtau von Blättern und Nadeln.",
     question: { text: "Warum ist er so dunkel?", href: "/honigwissen#farbe" },
     why: "Honigtau stammt nicht aus Blüten. Kleine Läuse saugen Pflanzensaft und scheiden einen Teil des Zuckers wieder aus.",
   }),
   stop("tanne", {
-    label: "Tanne",
-    season: "Hochsommer unter Tannen",
+    label: "Spät\u00adsommer",
+    season: "Spätsommer unter Tannen",
     scene: "tanne",
-    text: "Auch die Tanne liefert Honigtau. Das klappt nicht in jedem Jahr.",
+    text: "Bis Anfang August kann auch die Tanne Honigtau liefern. In manchen Jahren tut sie es, in manchen nicht.",
     question: { text: "Warum bleibt er flüssig?", href: "/honigwissen#konsistenz" },
     why: "Tannenhonig enthält deutlich mehr Fruchtzucker als Traubenzucker. Deshalb kann er lange flüssig bleiben.",
   }),
@@ -65,7 +68,7 @@ const stops: Stop[] = [
     season: "Winter",
     scene: "winter",
     tile: "#EFE3CF",
-    text: "Das Volk rückt eng zusammen, wärmt sich und lebt vom Vorrat. Für uns ist Zeit für Met.",
+    text: "Die Bienen rücken zusammen und leben vom Vorrat. Wir machen es genauso, mit einem Glas Met.",
     question: { text: "Wie lagere ich Honig?", href: "/honigwissen#lagern" },
     why: "Die Bienen halten sich als dichte Traube warm. Ihr Brennstoff ist der Honig, den sie im Sommer eingelagert haben.",
   }),
@@ -90,10 +93,10 @@ export function HoneyYear({ detailed = false }: { detailed?: boolean }) {
     <section id="honigjahr" aria-labelledby="honigjahr-titel" style={{ backgroundColor: tile }} className="fade-color border-y dash px-4 py-12 sm:px-6">
       <div className="mx-auto max-w-6xl">
         <h2 id="honigjahr-titel" className="h-section text-center">
-          Ein Jahr im Glas
+          <span className="marker">Ein Jahr im Glas</span>
         </h2>
         <p className="lead mx-auto mt-3 max-w-5xl text-center">
-          Schieb die Biene durchs Jahr. Vom Frühling bis zum Tannenwald wird der Honig immer dunkler.
+          Schieb die Biene durchs Jahr. Vom Frühling bis zum Spätsommer wird der Honig immer dunkler.
         </p>
 
         <div className="mx-auto mt-5 max-w-2xl">
@@ -119,7 +122,7 @@ export function HoneyYear({ detailed = false }: { detailed?: boolean }) {
               <ProductArt
                 key={item.product.id}
                 look={item.product.look}
-                className={`fade col-start-2 row-start-1 mx-auto h-44 w-auto sm:h-60 lg:h-64 ${layer(index)}`}
+                className={`fade col-start-2 row-start-1 mx-auto h-44 w-auto max-[359px]:h-40 sm:h-60 md:h-44 lg:h-60 xl:h-64 ${layer(index)}`}
               />
             ))}
           </div>
@@ -130,20 +133,20 @@ export function HoneyYear({ detailed = false }: { detailed?: boolean }) {
                 <StopText key={item.label} stop={item} detailed={detailed} hidden={index !== active} className={`fade col-start-1 row-start-1 ${layer(index)}`} />
               ))}
             </div>
-            <button type="button" onClick={() => addToCart(product.id, 1)} className="pill mt-6 !min-h-14 w-[calc(100%-4px)] !px-3">
+            <button type="button" onClick={() => addToCart(product.id, 1)} className="pill mt-6 !min-h-14 w-[calc(100%-4px)] whitespace-nowrap !px-3 max-[359px]:text-sm">
               In den Warenkorb{product.cents !== null && ` · ${formatPrice(product)}`}
             </button>
             {pair && (
               <p className="mt-6">
                 Auch gut dazu:{" "}
-                <Link href={`/produkt/${pair.id}`} className="textlink font-bold">
+                <Link href={`/produkt/${pair.id}`} className="textlink inline-block py-1.5 font-bold">
                   {pair.name}
                 </Link>
               </p>
             )}
             {!detailed && (
-              <p className="mt-2">
-                <Link href={question.href} className="textlink inline-block py-1 font-bold">
+              <p className="mt-1">
+                <Link href={question.href} className="textlink inline-block py-2.5 font-bold">
                   {question.text} →
                 </Link>
               </p>

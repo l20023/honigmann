@@ -29,7 +29,7 @@ export default function Home() {
         <div className="relative mx-auto w-full max-w-[90rem] px-4 pb-10 sm:px-6 sm:pb-16">
           <h1 className="title max-w-xl text-[4rem] sm:text-8xl">Honig rund um die Teck.</h1>
           <p className="mt-4 max-w-md text-lg leading-relaxed sm:text-xl">
-            Mild, würzig oder harzig: Honig aus meiner eigenen Imkerei in Kirchheim.
+            Die Bienen schaffen, ich schau nach ihnen. Den Honig bekommst du direkt von mir aus Kirchheim.
           </p>
           <Link href="#shop" className="pill mt-7 w-[calc(100%-4px)] sm:w-auto sm:min-w-72">
             Honig aussuchen
@@ -47,8 +47,8 @@ export default function Home() {
 
 const steps = [
   { title: "Aussuchen", text: "Leg in den Warenkorb, was dir schmeckt." },
-  { title: "Bestellen", text: "Per WhatsApp oder E-Mail ist die Nachricht schon fertig geschrieben. Oder du rufst direkt an." },
-  { title: "Absprechen", text: "Ich melde mich bei dir. Dann klären wir Abholung oder Versand." },
+  { title: "Bestellen", text: "Schick mir deine Auswahl per WhatsApp oder E-Mail, der Text ist schon fertig. Oder ruf einfach an." },
+  { title: "Absprechen", text: "Ich melde mich bei dir. Dann machen wir aus, ob du den Honig abholst oder ich ihn schicke." },
 ];
 
 function Ordering() {
@@ -60,7 +60,7 @@ function Ordering() {
         </h2>
         <ol className="mt-8 grid gap-6 md:grid-cols-3 md:gap-10">
           {steps.map((step, index) => (
-            <li key={step.title} className="grid grid-cols-[3.25rem_1fr] md:block md:text-center">
+            <li key={step.title} className="grid grid-cols-[3.75rem_1fr] md:block md:text-center">
               <span aria-hidden="true" className="flex h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-ink bg-honey font-bold md:mx-auto">
                 {index + 1}
               </span>
@@ -86,12 +86,12 @@ function Greeting() {
             Grüß Gott, ich bin Thomas.
           </h2>
           <p className="lead mt-5">
-            Bienen begeistern mich seit meiner Jugend, also seit über 40 Jahren. Meine Völker sammeln rund um
-            Kirchheim unter Teck, auf der Albhochfläche und im Schwäbischen Wald, je nach Jahreszeit auch im
-            Schwarzwald oder in der Pfalz.
+            Seit über 40 Jahren lassen mich die Bienen nicht mehr los. Meine Völker sammeln rund um Kirchheim unter
+            Teck, auf der Albhochfläche und im Schwäbischen Wald. Wenn die Jahreszeit passt, geht es auch in den
+            Schwarzwald oder in die Pfalz.
           </p>
           <p className="lead mt-3">
-            Du bekommst bei mir nur Honig aus eigener Imkerei. Das garantiere ich mit meinem Namen.
+            Was bei mir ins Glas kommt, haben meine eigenen Bienen gesammelt. Dafür stehe ich mit meinem Namen.
           </p>
           <Link href="/ueber-mich" className="pill pill-plain mt-7">
             Mehr über mich

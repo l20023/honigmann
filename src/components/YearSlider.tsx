@@ -103,7 +103,7 @@ export function YearSlider({ labels, active, onSelect, label, valueText }: Props
             type="button"
             aria-pressed={index === active}
             onClick={() => onSelect(index)}
-            className={`min-h-11 touch-manipulation ${index === active ? "font-bold underline underline-offset-4" : ""}`}
+            className={`flex min-h-11 items-start justify-center px-1.5 pb-2 pt-2.5 leading-tight touch-manipulation max-[359px]:px-0 ${index === active ? "font-bold underline underline-offset-4" : ""}`}
           >
             {text}
           </button>

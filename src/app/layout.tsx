@@ -28,12 +28,15 @@ const logo = Caprasimo({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.honigmann.store"),
+  // Vorschau, wenn jemand den Link per WhatsApp weitergibt. Das Bild ist opengraph-image.jpg.
+  openGraph: { type: "website", locale: "de_DE", siteName: "Imkerei Kustermann" },
   title: {
     default: "Imkerei Kustermann",
     template: "%s | Imkerei Kustermann",
   },
   description:
-    "Honig aus eigener Imkerei von Thomas Kustermann in Kirchheim unter Teck.",
+    "Honig rund um die Teck, aus der eigenen Imkerei von Thomas Kustermann in Kirchheim.",
 };
 
 export const viewport: Viewport = { themeColor: "#F7EBD9" };
@@ -44,7 +47,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="de" className={`${body.variable} ${display.variable} ${logo.variable}`}>
+    <html lang="de" data-scroll-behavior="smooth" className={`${body.variable} ${display.variable} ${logo.variable}`}>
       <body className="bg-ivory font-sans text-ink antialiased">
         <Providers>
           <TrailTracker />

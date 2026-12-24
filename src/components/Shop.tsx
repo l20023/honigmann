@@ -7,14 +7,14 @@ export function Shop() {
       <Section
         id="shop"
         title="Mein Honig"
-        text="Vier Sorten von mild bis kräftig und ein Honig zum Backen. Alles aus eigener Imkerei."
+        text="Vier fürs Brot, einer zum Backen. Von mild bis harzig, alles aus eigener Imkerei."
         items={products.filter((product) => product.group === "honig")}
         columns="lg:grid-cols-5"
       />
       <Section
         id="spezialitaeten"
         title="Spezialitäten"
-        text="Was aus Honig, Harz und Wachs noch alles wird. Den Preis nenne ich dir gern auf Anfrage."
+        text="Im Bienenstock steckt mehr als Honig. Frag mich einfach nach dem Preis."
         items={products.filter((product) => product.group !== "honig")}
         columns="xl:grid-cols-6"
       />
@@ -29,8 +29,8 @@ function Section({ id, title, text, items, columns }: { id: string; title: strin
         <h2 id={`${id}-titel`} className="h-section text-center">
           {title}
         </h2>
-        <p className="lead mx-auto mt-3 max-w-2xl text-center">{text}</p>
-        <ul className={`mt-8 grid grid-cols-2 gap-x-3 gap-y-9 sm:grid-cols-3 sm:gap-x-4 ${columns}`}>
+        <p className="lead mx-auto mt-3 max-w-2xl text-balance text-center">{text}</p>
+        <ul className={`shop-grid mt-8 grid grid-cols-2 gap-x-3 gap-y-9 sm:grid-cols-3 sm:gap-x-4 ${columns}`}>
           {items.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}

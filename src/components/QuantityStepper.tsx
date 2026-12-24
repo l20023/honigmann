@@ -1,7 +1,8 @@
+import { RollingNumber } from "@/components/RollingNumber";
 import { maxQuantity } from "@/data/order";
 
 const buttonClass =
-  "flex h-12 w-12 items-center justify-center text-xl text-ink transition hover:bg-butter aria-disabled:cursor-not-allowed aria-disabled:opacity-40";
+  "flex h-12 w-12 items-center justify-center text-xl text-ink transition-colors hover:bg-butter active:bg-honey aria-disabled:active:bg-transparent aria-disabled:cursor-not-allowed aria-disabled:opacity-40";
 
 export function QuantityStepper({
   name,
@@ -29,7 +30,7 @@ export function QuantityStepper({
         <span aria-hidden="true">−</span>
       </button>
       <span aria-live="polite" className="w-7 text-center font-semibold tabular-nums">
-        {quantity}
+        <RollingNumber value={quantity} />
       </span>
       <button
         type="button"

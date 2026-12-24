@@ -22,7 +22,7 @@ export function BackBar() {
   const router = useRouter();
   return (
     <div className="sticky top-16 z-20 border-b dash bg-ivory">
-      <div className="mx-auto max-w-[90rem] px-3 sm:px-6">
+      <div className="mx-auto max-w-[90rem] px-[1.125rem] sm:px-6">
         <Link
           href="/#shop"
           onClick={(event) => {
@@ -30,7 +30,7 @@ export function BackBar() {
             event.preventDefault();
             router.back();
           }}
-          className="inline-flex h-12 items-center gap-2 pr-4 font-bold decoration-2 underline-offset-4 hover:underline"
+          className="press inline-flex h-12 items-center gap-2 pr-4 font-bold decoration-2 underline-offset-4 hover:underline"
         >
           <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
             <path d="M20 12H4M10 6l-6 6 6 6" />
