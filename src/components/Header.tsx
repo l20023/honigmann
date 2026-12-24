@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { useCart } from "@/components/Cart";
@@ -33,7 +34,7 @@ export function Header() {
             </svg>
           </button>
           <nav className="hidden md:block" aria-label="Hauptnavigation">
-            <ul className="flex gap-6">
+            <ul className="flex gap-3.5 lg:gap-6">
               {links.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className="py-3 font-bold decoration-2 underline-offset-4 hover:underline">
@@ -44,7 +45,8 @@ export function Header() {
             </ul>
           </nav>
         </div>
-        <Link href="/" onClick={close} aria-label="Imkerei Kustermann, Startseite" className="py-2">
+        <Link href="/" onClick={close} aria-label="Imkerei Kustermann, Startseite" className="flex items-center gap-2 py-2 sm:gap-2.5">
+          <Image src="/logo-teck.svg" alt="" width={64} height={64} priority className="h-10 w-10 max-[359px]:h-8 max-[359px]:w-8 sm:h-12 sm:w-12" />
           <span className="font-logo text-[1.65rem] leading-none sm:text-3xl">Kustermann</span>
         </Link>
         <button

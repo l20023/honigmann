@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <clipPath id="k"><circle cx="32" cy="32" r="29"/></clipPath>
+  <circle cx="32" cy="32" r="29" fill="#F6B93B"/>
+  <g clip-path="url(#k)" stroke="#2B1C10" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Bergkamm -->
+    <path d="M0 47C8 44 13 42 18 41H48C53 43 58 49 66 52V66H0Z" fill="#2B1C10" stroke="none"/>
+    <!-- Mauer mit Zinnen -->
+    <path d="M13 44V35H16V37.500H19V35H22V37.500H25V44Z" fill="#FFF8EC" stroke-width="2"/>
+    <!-- Wanderheim -->
+    <path d="M38 44V32H53V44Z" fill="#FFF8EC" stroke-width="2.200"/>
+    <path d="M35.500 32.500 40 24H51L55.500 32.500Z" fill="#2B1C10" stroke-width="2"/>
+    <path d="M44 36.500V39M49 36.500V39" fill="none" stroke-width="2.400"/>
+    <!-- Turm mit spitzem Dach -->
+    <path d="M25 45V22H38V45Z" fill="#FFF8EC" stroke-width="2.400"/>
+    <path d="M22.500 22.500 31.500 7 40.500 22.500Z" fill="#2B1C10" stroke-width="2"/>
+    <path d="M31.500 27V31.500M31.500 36V38" fill="none" stroke-width="2.800"/>
+    <!-- Honigtropfen am Berg -->
+    <path d="M32 47.500C34.200 50.600 35.400 52.200 35.400 54A3.400 3.400 0 0 1 28.600 54C28.600 52.200 29.800 50.600 32 47.500Z" fill="#F6B93B" stroke="none"/>
+  </g>
+  <circle cx="32" cy="32" r="29" fill="none" stroke="#2B1C10" stroke-width="3"/>
+</svg>
