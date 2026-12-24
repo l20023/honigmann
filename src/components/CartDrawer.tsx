@@ -10,7 +10,7 @@ import { formatCents, formatPrice, formatTotal } from "@/data/order";
 import { productById, products } from "@/data/products";
 
 export function CartDrawer() {
-  const { order, quantities, addToCart, setQuantity, isOpen, setOpen, setContact } = useCart();
+  const { order, quantities, addToCart, setQuantity, isOpen, setOpen, openContact } = useCart();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const close = () => setOpen(false);
@@ -110,7 +110,7 @@ export function CartDrawer() {
                 <span>Summe</span>
                 <span className="text-right">{formatTotal(order)}</span>
               </p>
-              <button type="button" onClick={() => setContact("order")} aria-haspopup="dialog" className="pill mt-3 !min-h-14 w-[calc(100%-4px)]">
+              <button type="button" onClick={() => openContact("order")} aria-haspopup="dialog" className="pill mt-3 !min-h-14 w-[calc(100%-4px)]">
                 Bestellen
               </button>
               <p className="mt-4 text-center text-sm">Per WhatsApp, Telefon oder E-Mail</p>

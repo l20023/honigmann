@@ -46,23 +46,29 @@ export function formatTotal({ totalCents, hasOpenPrices }: OrderSummary) {
   return totalCents === 0 ? "Preis auf Anfrage" : `${formatCents(totalCents)} + Preis auf Anfrage`;
 }
 
-/** Fertiger Text für WhatsApp und E-Mail. Ohne Bestellung bleibt Platz für die Frage. */
+/** „Met (Honigwein)“ wird zu „Met“, damit keine zwei Klammern hintereinander stehen. */
+const shortName = (product: Product) => product.name.replace(/ \(.*\)$/, "");
+
+/** Fertiger Text für WhatsApp und E-Mail. Ohne Bestellung endet er dort, wo die Frage hinkommt. */
 function messageText(order: OrderSummary | null) {
-  if (!order) return "Hallo Herr Kustermann,\nich habe eine Frage: ";
+  if (!order) return "Hallo Thomas,\n\nich habe eine Frage zu deinem Honig:\n";
   const lines = order.items.map(({ product, quantity }) => {
-    const price =
-      product.cents === null ? "Preis auf Anfrage" : formatCents(product.cents * quantity);
-    return `• ${quantity} × ${product.name} (${product.size}): ${price}`;
+    const price = product.cents === null ? "" : `: ${formatCents(product.cents * quantity)}`;
+    return `${quantity} × ${shortName(product)} (${product.size})${price}`;
   });
+  const open = new Intl.ListFormat("de").format(
+    order.items.filter(({ product }) => product.cents === null).map(({ product }) => shortName(product)),
+  );
   return [
-    "Hallo Herr Kustermann,",
+    "Hallo Thomas,",
+    "",
     "ich möchte gerne bestellen:",
     "",
     ...lines,
     "",
-    `Summe: ${formatTotal(order)}`,
-    "",
-    "Bitte geben Sie mir Bescheid, ob alles verfügbar ist und wie Abholung oder Versand klappt.",
+    ...(order.totalCents > 0 ? [`${open ? "Zwischensumme" : "Summe"}: ${formatCents(order.totalCents)}`, ""] : []),
+    ...(open ? [`Sag mir bitte noch den Preis für ${open}.`] : []),
+    "Ist alles da? Dann lass uns Abholung oder Versand absprechen.",
   ].join("\n");
 }
 
@@ -72,6 +78,6 @@ export function whatsappUrl(order: OrderSummary | null) {
 
 export function mailUrl(order: OrderSummary | null) {
   const subject = order ? "Honigbestellung" : "Frage zum Honig";
-  const body = messageText(order).replaceAll("\n", "\r\n");
-  return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const text = order ? `${messageText(order)}\n\nViele Grüße\n` : messageText(null);
+  return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text.replaceAll("\n", "\r\n"))}`;
 }

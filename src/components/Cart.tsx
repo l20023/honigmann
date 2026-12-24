@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useMemo, useState } from "react
 import { maxQuantity, summarizeOrder, type OrderSummary, type Quantities } from "@/data/order";
 import { products } from "@/data/products";
 
-type Contact = "order" | "question" | null;
+type Contact = { topic: "order" | "question"; isOpen: boolean };
 
 type Cart = {
   quantities: Quantities;
@@ -13,9 +13,10 @@ type Cart = {
   setQuantity: (id: string, quantity: number) => void;
   isOpen: boolean;
   setOpen: (open: boolean) => void;
-  /** Auswahl WhatsApp, Anruf oder E-Mail: für die Bestellung, für eine Frage oder geschlossen. */
+  /** Auswahl WhatsApp, Anruf oder E-Mail, entweder für die Bestellung oder für eine Frage. */
   contact: Contact;
-  setContact: (contact: Contact) => void;
+  openContact: (topic: Contact["topic"]) => void;
+  closeContact: () => void;
 };
 
 const CartContext = createContext<Cart | null>(null);
@@ -24,7 +25,11 @@ const CartContext = createContext<Cart | null>(null);
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [quantities, setQuantities] = useState<Quantities>({});
   const [isOpen, setOpen] = useState(false);
-  const [contact, setContact] = useState<Contact>(null);
+  const [contact, setContact] = useState<Contact>({ topic: "question", isOpen: false });
+
+  const openContact = useCallback((topic: Contact["topic"]) => setContact({ topic, isOpen: true }), []);
+  // Das Thema bleibt beim Schließen stehen. Sonst ändert sich der Link, bevor der Browser ihn öffnet.
+  const closeContact = useCallback(() => setContact((current) => ({ ...current, isOpen: false })), []);
 
   const setQuantity = useCallback(
     (id: string, quantity: number) => setQuantities((current) => ({ ...current, [id]: quantity })),
@@ -41,8 +46,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     [],
   );
   const value = useMemo(
-    () => ({ quantities, order: summarizeOrder(products, quantities), addToCart, setQuantity, isOpen, setOpen, contact, setContact }),
-    [quantities, addToCart, setQuantity, isOpen, contact],
+    () => ({ quantities, order: summarizeOrder(products, quantities), addToCart, setQuantity, isOpen, setOpen, contact, openContact, closeContact }),
+    [quantities, addToCart, setQuantity, isOpen, contact, openContact, closeContact],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

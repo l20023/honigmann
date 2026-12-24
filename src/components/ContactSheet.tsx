@@ -13,11 +13,10 @@ const icons = {
 
 /** Auswahl, wie es weitergeht: Jeder Eintrag öffnet direkt WhatsApp, das Telefon oder das Mailprogramm. */
 export function ContactSheet() {
-  const { order, contact, setContact, setOpen } = useCart();
+  const { order, contact, closeContact: close, setOpen } = useCart();
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const isOpen = contact !== null;
-  const cart = contact === "order" ? order : null;
-  const close = () => setContact(null);
+  const { isOpen } = contact;
+  const cart = contact.topic === "order" ? order : null;
 
   useEffect(() => {
     const dialog = dialogRef.current;

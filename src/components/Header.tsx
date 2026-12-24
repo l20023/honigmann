@@ -13,7 +13,7 @@ const links = [
 
 export function Header() {
   const [open, setOpen] = useState(false);
-  const { order, setOpen: setCartOpen, setContact } = useCart();
+  const { order, setOpen: setCartOpen, openContact } = useCart();
   const close = () => setOpen(false);
 
   return (
@@ -42,7 +42,7 @@ export function Header() {
                 </li>
               ))}
               <li>
-                <button type="button" onClick={() => setContact("question")} aria-haspopup="dialog" className="font-bold decoration-2 underline-offset-4 hover:underline">
+                <button type="button" onClick={() => openContact("question")} aria-haspopup="dialog" className="font-bold decoration-2 underline-offset-4 hover:underline">
                   Kontakt
                 </button>
               </li>
@@ -84,7 +84,7 @@ export function Header() {
                 type="button"
                 onClick={() => {
                   close();
-                  setContact("question");
+                  openContact("question");
                 }}
                 aria-haspopup="dialog"
                 className="title block w-full py-5 text-left text-5xl"
