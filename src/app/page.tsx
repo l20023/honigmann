@@ -8,8 +8,16 @@ export default function Home() {
   return (
     <main>
       <section className="relative flex h-[calc(100svh-4rem)] max-h-[56rem] min-h-[30rem] items-end overflow-hidden bg-ink text-ivory">
+        {/*
+          Titelbild: Sonnenuntergang und Nebel über der Schwäbischen Alb
+          Autor: Hans (https://pixabay.com/de/users/hans-2/)
+          Quelle: https://pixabay.com/de/photos/sonnenuntergang-schwäbische-alb-4845323/
+          Lizenz: Pixabay-Inhaltslizenz, kommerziell nutzbar, Namensnennung nicht nötig
+          (https://pixabay.com/de/service/license-summary/, geprüft am 24.12.2026)
+          Nicht einzeln verkaufen und nicht als Teil eines Logos oder einer Marke verwenden.
+        */}
         <Image
-          src="/burg-teck.jpg"
+          src="/burg-teck-4k.jpg"
           alt="Blick über das neblige Albvorland mit der Limburg und der Burg Teck"
           fill
           priority
