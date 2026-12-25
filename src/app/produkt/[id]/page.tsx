@@ -17,7 +17,12 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = productById((await params).id);
-  return { title: product?.name, description: product?.about };
+  if (!product) return {};
+  if (product.group !== "honig") return { title: product.name, description: product.about };
+  return {
+    title: `${product.name} kaufen`,
+    description: `${product.name} direkt vom Imker aus Kirchheim unter Teck. ${product.about}`,
+  };
 }
 
 export default async function ProductPage({ params }: Props) {
@@ -44,8 +49,8 @@ export default async function ProductPage({ params }: Props) {
           <ProductVisual product={product} sizes="(min-width: 768px) 50vw, 100vw" />
         </div>
         <div className="flex flex-col justify-center px-4 pb-14 pt-6 md:pt-8 sm:px-12 lg:px-20">
-          <h1 className="h-section text-center">{product.name}</h1>
-          <p className="mt-2 text-balance text-center text-lg">
+          <h1 className="h-section">{product.name}</h1>
+          <p className="mt-3 text-lg">
             {formatPrice(product)}, {product.size}
             {basePrice && <span className="block text-sm">{basePrice}</span>}
           </p>
@@ -65,19 +70,21 @@ export default async function ProductPage({ params }: Props) {
             )}
           </div>
           {product.group === "honig" && (
-            <p className="mx-auto mt-6 max-w-md text-center text-sm leading-relaxed">
-              Von meinen eigenen Bienen, aus meiner Imkerei in Kirchheim unter Teck. Dafür stehe ich mit meinem Namen.
-              <span className="title mt-2 block text-2xl italic">Thomas Kustermann</span>
+            <p className="mt-6 max-w-md text-sm leading-relaxed">
+              Deutscher Imkerhonig von meinen eigenen Bienen, aus meiner Imkerei in Kirchheim unter Teck. Dafür stehe ich mit meinem Namen.
+              <span className="signature mt-4 block !text-xl">Thomas Kustermann</span>
             </p>
           )}
         </div>
       </div>
 
       <section className="border-t dash px-4 py-16 sm:px-6 sm:py-24">
-        <h2 className="h-section text-center">Passt dazu</h2>
-        <ul className="mx-auto mt-9 grid max-w-3xl grid-cols-2 gap-3 sm:gap-5">
-          {related.map((item) => item && <ProductCard key={item.id} product={item} />)}
-        </ul>
+        <div className="section-head mx-auto max-w-7xl">
+          <h2 className="h-section">Passt dazu</h2>
+          <ul className="mt-4 grid grid-cols-2 gap-3 sm:gap-5 md:mt-0">
+            {related.map((item) => item && <ProductCard key={item.id} product={item} />)}
+          </ul>
+        </div>
       </section>
     </main>
   );

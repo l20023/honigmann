@@ -29,7 +29,7 @@ export function QuantityStepper({
       >
         <span aria-hidden="true">−</span>
       </button>
-      <span aria-live="polite" className="w-7 text-center font-semibold tabular-nums">
+      <span aria-live="polite" className="w-7 text-center font-bold tabular-nums">
         <RollingNumber value={quantity} />
       </span>
       <button

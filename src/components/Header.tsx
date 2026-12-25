@@ -21,7 +21,7 @@ export function Header() {
 
   return (
     <header onKeyDown={(event) => event.key === "Escape" && close()} className="sticky top-0 z-50 h-16 border-b dash bg-ivory">
-      <div className="mx-auto grid h-full max-w-[90rem] grid-cols-[1fr_auto_1fr] items-center px-3 sm:px-6">
+      <div className="mx-auto grid h-full max-w-[83rem] grid-cols-[1fr_auto_1fr] items-center px-3 sm:px-6">
         <div>
           <button
             type="button"

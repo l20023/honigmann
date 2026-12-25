@@ -12,7 +12,7 @@ export type ProductLook = {
   figure: ComicName;
   /** Farbe des Inhalts */
   fill: string;
-  /** Farbe der Kachel */
+  /** Farbe der Sorte, siehe globals.css: Blüte, Wald oder Honig für alles andere aus der Imkerei */
   tile: string;
 };
 
@@ -25,6 +25,8 @@ export type Product = {
   cents: number | null;
   size: string;
   group: ProductGroup;
+  /** Ein Satz für die Kachel, für Leute, die das Produkt nicht kennen */
+  short: string;
   about: string;
   taste: string;
   /** Ein bis zwei Wörter für die Kachel */
@@ -49,9 +51,10 @@ export const products: Product[] = [
     cents: 750,
     size: "500 g Glas",
     group: "honig",
+    short: "Heller Honig von den ersten Blüten im Jahr",
     about:
-      "Der erste Honig des Jahres, von Obstbäumen, Löwenzahn und frühen Wiesenblumen. Über den wird am Frühstückstisch selten gestritten.",
-    taste: "Hell, mild und blumig, mit einer zarten Süße. Mit der Zeit wird er oft fest. Das gehört so.",
+      "Der erste Honig des Jahres, von Obstbäumen, Löwenzahn und frühen Wiesenblumen. Er ist mild und passt gut aufs Frühstücksbrot.",
+    taste: "Hell, mild und blumig, mit einer zarten Süße. Mit der Zeit wird er oft fest, das ist normal.",
     season: "Frühling",
     color: "Hellgelb",
     tag: "mild",
@@ -67,8 +70,9 @@ export const products: Product[] = [
     cents: 750,
     size: "500 g Glas",
     group: "honig",
+    short: "Goldener Honig von Blumen und Bäumen im Sommer",
     about:
-      "Im Sommer blüht alles durcheinander, und genau so schmeckt er. Jedes Jahr ein bisschen anders.",
+      "Im Sommer sammeln die Bienen an vielen Blüten gleichzeitig. Deshalb schmeckt dieser Honig jedes Jahr ein bisschen anders.",
     taste: "Voller und würziger als der Frühjahrshonig. Er geht auch im Tee nicht unter.",
     season: "Frühsommer",
     color: "Goldorange",
@@ -85,8 +89,9 @@ export const products: Product[] = [
     cents: 850,
     size: "500 g Glas",
     group: "honig",
+    short: "Dunkler, würziger Honig aus dem Wald",
     about:
-      "Für diesen Honig lassen die Bienen die Blüten fast ganz links liegen. Sie sammeln vor allem Honigtau: süße Tropfen auf Blättern und Nadeln.",
+      "Dieser Honig stammt kaum aus Blüten. Die Bienen sammeln dafür vor allem Honigtau, das sind süße Tropfen auf Blättern und Nadeln.",
     taste: "Malzig, würzig und weniger süß als Blütenhonig. Gehört aufs Vesperbrett, am besten neben ein Stück Bergkäse. Er bleibt meist länger flüssig.",
     season: "Hochsommer",
     color: "Rotbraun",
@@ -103,9 +108,10 @@ export const products: Product[] = [
     cents: 950,
     size: "500 g Glas",
     group: "honig",
+    short: "Sehr dunkler, kräftiger Honig von Tannen",
     about:
-      "Dunkel, kräftig und ein bisschen eigen. Die Tanne gibt ihren Honigtau nur her, wenn sie will, und das ist nicht jedes Jahr.",
-    taste: "Schmeckt nach Wald statt nach Blüte: harzig, würzig, malzig. Er kann lange flüssig bleiben.",
+      "Ein sehr dunkler, kräftiger Honig. Die Tanne liefert nicht jedes Jahr Honigtau, deshalb ist er etwas Besonderes.",
+    taste: "Harzig, würzig und malzig. Er kann lange flüssig bleiben.",
     season: "Spätsommer",
     color: "Schwarzbraun",
     tag: "harzig",
@@ -121,9 +127,10 @@ export const products: Product[] = [
     cents: 400,
     size: "500 g Glas",
     group: "honig",
+    short: "Erhitzter Honig zum Backen und Kochen",
     about:
-      "Der Schaffer unter den Honigen. Er wurde erhitzt, damit er beim Backen und Kochen flüssig bleibt.",
-    taste: "Schlichter als die anderen. Gedacht für Teig, Glasur und Soße. Fürs Frühstücksbrot nimm lieber einen der anderen vier.",
+      "Dieser Honig wurde erhitzt, damit er beim Backen und Kochen flüssig bleibt.",
+    taste: "Einfacher im Geschmack als die anderen Sorten. Gut für Teig, Glasur und Soße. Fürs Frühstücksbrot nimm lieber eine der anderen vier.",
     tag: "zum Backen",
     pair: "sommer",
     look: { shape: "glas", label: "Backen", figure: "schuessel", fill: "#D9A05B", tile: "#F0DDBD" },
@@ -135,6 +142,7 @@ export const products: Product[] = [
     cents: null,
     size: "0,5 l, süß oder trocken",
     group: "spezialitaet",
+    short: "Wein, der aus Honig statt aus Trauben entsteht",
     about:
       "Wein aus Honig statt aus Trauben. Es gibt ihn süß oder trocken, mit etwa 14 % Alkohol.",
     taste: "Mild und süß oder angenehm trocken. Den Honig schmeckst du immer.",
@@ -149,8 +157,9 @@ export const products: Product[] = [
     cents: null,
     size: "0,2 l",
     group: "spezialitaet",
+    short: "Süßer, kräftiger Likör mit Honig",
     about:
-      "Kleine Flasche, kräftiger Inhalt: ein Likör mit Honig und etwa 30 % Alkohol.",
+      "Ein kräftiger Likör mit Honig und etwa 30 % Alkohol.",
     taste: "Süß und wärmend, mit deutlichem Honig. Ein kleines Glas reicht.",
     tag: "Likör",
     pair: "met",
@@ -163,8 +172,9 @@ export const products: Product[] = [
     cents: null,
     size: "0,5 l",
     group: "spezialitaet",
+    short: "Milder Essig aus Honig, für Salat und Soße",
     about:
-      "Essig aus Honig, das geht. Ein paar Löffel genügen für eine ganze Schüssel Salat.",
+      "Dieser Essig wird aus Honig gemacht. Ein paar Löffel genügen für eine ganze Schüssel Salat.",
     taste: "Mild säuerlich, mit einem Hauch Honig. Auch in der Soße macht er sich gut.",
     tag: "für Salat",
     pair: "wald",
@@ -177,10 +187,11 @@ export const products: Product[] = [
     cents: null,
     size: "20 ml",
     group: "spezialitaet",
+    short: "Harz, mit dem die Bienen ihren Stock abdichten",
     about:
       "Das Harz, mit dem Bienen ihren Stock abdichten. Du bekommst es als alkoholische Lösung mit 20 ml oder eingerührt in 250 g Honig.",
-    taste: "Harzig und bitter, da gibt es nichts zu beschönigen. Im Honig schmeckt es milder.",
-    tag: "Kittharz",
+    taste: "Pur schmeckt es harzig und bitter, im Honig milder.",
+    tag: "Bienenharz",
     pair: "fruehjahr",
     look: { shape: "flasche", label: "Propolis", figure: "propolis", fill: "#6B3315", tile: "#F6B93B" },
     images: [],
@@ -191,6 +202,7 @@ export const products: Product[] = [
     cents: null,
     size: "Vorbestellung im April",
     group: "weitere",
+    short: "Honig, der noch in der Wachswabe steckt",
     about:
       "Honig, so wie ihn die Bienen verpacken: mitten in der Wabe. Vorbestellen kannst du ihn im April.",
     taste: "Honig und Wachs schmeckst du zusammen. Wie kräftig, hängt davon ab, was gerade geblüht hat.",
@@ -205,6 +217,7 @@ export const products: Product[] = [
     cents: null,
     size: "Nach Absprache",
     group: "weitere",
+    short: "Blütenpollen zum Essen, Bienenwachs zum Verarbeiten",
     about:
       "Pollen, Wachs und was der Bienenstock sonst noch hergibt. Sag mir einfach, was du brauchst.",
     taste: "Pollen ist körnig, leicht süß und etwas herb. Wachs duftet nach Honig und ist zum Verarbeiten gedacht.",

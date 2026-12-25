@@ -22,7 +22,7 @@ export function BackBar() {
   const router = useRouter();
   return (
     <div className="sticky top-16 z-20 border-b dash bg-ivory">
-      <div className="mx-auto max-w-[90rem] px-[1.125rem] sm:px-6">
+      <div className="mx-auto max-w-[83rem] px-[1.125rem] sm:px-6">
         <Link
           href="/#shop"
           onClick={(event) => {

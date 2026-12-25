@@ -2,14 +2,9 @@
 
 import Link from "next/link";
 import { useCart } from "@/components/Cart";
+import { icons } from "@/components/icons";
 import { useDialog } from "@/components/useDialog";
 import { email, formatTotal, mailUrl, phone, phoneHref, whatsappUrl } from "@/data/order";
-
-const icons = {
-  whatsapp: "M4 20l1.3-4A8 8 0 1 1 8.2 18.8L4 20zM9 8.6c0 3.4 3 6.4 6.4 6.4l.9-1.8-2-1.1-1 .9a5 5 0 0 1-2.3-2.3l.9-1-1.1-2L9 8.6z",
-  phone: "M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1.5 1.5 0 0 1-1.5 1.5C10.5 20.5 3.5 13.5 3.5 5.5A1.5 1.5 0 0 1 5 4z",
-  mail: "M3.5 6h17v12.5h-17zM3.5 6.5l8.5 6.5 8.5-6.5",
-};
 
 /** Auswahl, wie es weitergeht: Jeder Eintrag öffnet direkt WhatsApp, das Telefon oder das Mailprogramm. */
 export function ContactSheet() {

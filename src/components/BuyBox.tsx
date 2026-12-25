@@ -24,16 +24,11 @@ export function BuyBox({ product }: { product: Product }) {
           addToCart(product.id, quantity);
           setQuantity(1);
         }}
-        className="pill mb-1 mt-5 !min-h-14 w-[calc(100%-4px)] whitespace-nowrap !px-3 max-[359px]:text-sm"
+        className="pill mb-1 mt-5 !min-h-14 w-[calc(100%-4px)] whitespace-nowrap !px-6 max-[359px]:!px-4 max-[359px]:text-sm md:!px-4 md:text-sm lg:!px-6 lg:text-base"
       >
-        <span>
-          In den Warenkorb
-          {product.cents !== null && (
-            <>
-              {" · "}
-              <RollingNumber value={product.cents * quantity} text={formatCents(product.cents * quantity)} />
-            </>
-          )}
+        <span className="flex w-full items-center justify-between gap-2">
+          <span>In den Warenkorb</span>{" "}
+          {product.cents !== null && <RollingNumber value={product.cents * quantity} text={formatCents(product.cents * quantity)} />}
         </span>
       </button>
     </div>

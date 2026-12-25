@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { useCart } from "@/components/Cart";
 import { Comic, type ComicName } from "@/components/Comic";
 import { ProductArt } from "@/components/ProductArt";
@@ -15,6 +15,7 @@ type Stop = {
   season: string;
   scene: ComicName;
   product: Product;
+  /** Farbe der ganzen Fläche */
   tile: string;
   text: string;
   /** Führt von der Startseite zum passenden Kapitel im Honigwissen */
@@ -90,16 +91,24 @@ export function HoneyYear({ detailed = false }: { detailed?: boolean }) {
       : `invisible opacity-0 ${index < active ? "-translate-x-8" : "translate-x-8"}`;
 
   return (
-    <section id="honigjahr" aria-labelledby="honigjahr-titel" style={{ backgroundColor: tile }} className="fade-color border-y dash px-4 py-12 sm:px-6">
-      <div className="mx-auto max-w-6xl">
-        <h2 id="honigjahr-titel" className="h-section text-center">
-          <span className="marker">Ein Jahr im Glas</span>
-        </h2>
-        <p className="lead mx-auto mt-3 max-w-5xl text-center">
-          Schieb die Biene durchs Jahr. Vom Frühling bis zum Spätsommer wird der Honig immer dunkler.
-        </p>
+    <section id="honigjahr" aria-labelledby="honigjahr-titel" style={{ backgroundColor: tile, "--marker": tile === "#F6B93B" ? "#FFF8EC" : "#F6B93B" } as CSSProperties} className="fade-color border-y dash px-4 py-12 sm:px-6">
+      <div className="mx-auto max-w-7xl">
+        <div className="section-head">
+          <h2 id="honigjahr-titel" className="h-section">
+            <span className="marker">Ein Jahr im Glas</span>
+          </h2>
+          <div className="lead space-y-3">
+            <p>
+              Im Frühling sammeln die Bienen den ersten Blütennektar, im Spätsommer aromatischen Honigtau. Darum schmeckt
+              der Honig im Lauf des Jahres immer wieder anders.
+            </p>
+            <p>
+              Schieb die Biene durch die Jahreszeiten und schau, welcher Honig wann entsteht.
+            </p>
+          </div>
+        </div>
 
-        <div className="mx-auto mt-5 max-w-2xl">
+        <div className="mt-8">
           <YearSlider
             labels={stops.map((item) => item.label)}
             active={active}
@@ -133,8 +142,10 @@ export function HoneyYear({ detailed = false }: { detailed?: boolean }) {
                 <StopText key={item.label} stop={item} detailed={detailed} hidden={index !== active} className={`fade col-start-1 row-start-1 ${layer(index)}`} />
               ))}
             </div>
-            <button type="button" onClick={() => addToCart(product.id, 1)} className="pill mt-6 !min-h-14 w-[calc(100%-4px)] whitespace-nowrap !px-3 max-[359px]:text-sm">
-              In den Warenkorb{product.cents !== null && ` · ${formatPrice(product)}`}
+            <button type="button" onClick={() => addToCart(product.id, 1)} className="pill mt-6 !min-h-14 w-[calc(100%-4px)] whitespace-nowrap !px-6 max-[359px]:!px-4 max-[359px]:text-sm md:!px-4 md:text-sm lg:!px-6 lg:text-base">
+              <span className="flex w-full items-center justify-between gap-2">
+                <span>In den Warenkorb</span> <span>{product.cents !== null && formatPrice(product)}</span>
+              </span>
             </button>
             {pair && (
               <p className="mt-6">
@@ -147,7 +158,7 @@ export function HoneyYear({ detailed = false }: { detailed?: boolean }) {
             {!detailed && (
               <p className="mt-1">
                 <Link href={question.href} className="textlink inline-block py-2.5 font-bold">
-                  {question.text} →
+                  {question.text}
                 </Link>
               </p>
             )}
@@ -155,7 +166,7 @@ export function HoneyYear({ detailed = false }: { detailed?: boolean }) {
         </div>
 
         {!detailed && (
-          <p className="mt-10 text-center">
+          <p className="mt-10">
             <Link href="/honigwissen" className="pill pill-plain">
               Lern mehr über Honig
             </Link>

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Caprasimo, Courier_Prime, Instrument_Serif } from "next/font/google";
+import { Caprasimo, Courier_Prime, Noto_Serif } from "next/font/google";
 import { TrailTracker } from "@/components/BackBar";
 import { CartDrawer } from "@/components/CartDrawer";
 import { ContactSheet } from "@/components/ContactSheet";
@@ -14,11 +14,11 @@ const body = Courier_Prime({
   weight: ["400", "700"],
 });
 
-const display = Instrument_Serif({
+// Schmal gestellt über font-stretch in globals.css. Kräftige, enge Buchstaben wie auf einem alten Etikett.
+const display = Noto_Serif({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
+  axes: ["wdth"],
 });
 
 const logo = Caprasimo({
@@ -32,11 +32,21 @@ export const metadata: Metadata = {
   // Vorschau, wenn jemand den Link per WhatsApp weitergibt. Das Bild ist opengraph-image.jpg.
   openGraph: { type: "website", locale: "de_DE", siteName: "Imkerei Kustermann" },
   title: {
-    default: "Imkerei Kustermann",
+    default: "Honig aus Kirchheim unter Teck | Imkerei Kustermann",
     template: "%s | Imkerei Kustermann",
   },
   description:
-    "Honig rund um die Teck, aus der eigenen Imkerei von Thomas Kustermann in Kirchheim.",
+    "Regionaler Honig direkt vom Imker: Blütenhonig, Waldhonig und Tannenhonig aus der Imkerei Kustermann in Kirchheim unter Teck, am Fuß der Schwäbischen Alb.",
+  keywords: [
+    "Honig Kirchheim unter Teck",
+    "Imkerei Kirchheim",
+    "Honig direkt vom Imker",
+    "Regionaler Honig",
+    "Honig Schwäbische Alb",
+    "Deutscher Imkerhonig",
+    "Waldhonig kaufen",
+    "Tannenhonig kaufen",
+  ],
 };
 
 export const viewport: Viewport = { themeColor: "#F7EBD9" };
